@@ -470,6 +470,9 @@ bool LimitadorMac::permitir(const char *mac, uint32_t ahora_ms) {
     }
     if (!destino || ahora_ms - e.ultimo > ahora_ms - destino->ultimo) destino = &e;
   }
+  // Tabla llena: solo se olvida una MAC que ya cumplió su segundo; si no, se
+  // bota el aviso nuevo para no romper el límite de las que están.
+  if (destino->usada && ahora_ms - destino->ultimo < 1000) return false;
   snprintf(destino->mac, sizeof destino->mac, "%s", mac);
   destino->ultimo = ahora_ms;
   destino->usada = true;

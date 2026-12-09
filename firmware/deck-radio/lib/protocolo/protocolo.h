@@ -68,11 +68,12 @@ class LectorLineas {
   bool lista_ = false;
 };
 
-// Deja pasar a lo más una línea por segundo por MAC. Recuerda las últimas
-// CAPACIDAD MAC; si se llena, olvida la vista hace más tiempo.
+// Deja pasar a lo más una línea por segundo por MAC. Recuerda CAPACIDAD MAC;
+// con la tabla llena olvida la vista hace más tiempo, pero solo si ya pasó su
+// segundo. Si no, la MAC nueva espera.
 class LimitadorMac {
  public:
-  static constexpr size_t CAPACIDAD = 64;
+  static constexpr size_t CAPACIDAD = 128;
   bool permitir(const char *mac, uint32_t ahora_ms);
 
  private:

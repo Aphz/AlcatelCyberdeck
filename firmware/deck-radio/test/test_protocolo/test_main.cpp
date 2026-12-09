@@ -268,14 +268,19 @@ void test_limitador_una_por_segundo() {
 void test_limitador_lleno_olvida_la_mas_vieja() {
   LimitadorMac lim;
   char mac[18];
-  for (unsigned i = 0; i <= LimitadorMac::CAPACIDAD; i++) {  // una más que la capacidad
-    snprintf(mac, sizeof mac, "00:00:00:00:00:%02x", i);
+  for (unsigned i = 0; i < LimitadorMac::CAPACIDAD; i++) {
+    snprintf(mac, sizeof mac, "00:00:00:00:%02x:%02x", i >> 8, i & 0xff);
     TEST_ASSERT_TRUE(lim.permitir(mac, 100 + i));
   }
-  // La 00 se olvidó, así que pasa de nuevo; la última sigue recordada.
-  TEST_ASSERT_TRUE(lim.permitir("00:00:00:00:00:00", 200));
-  snprintf(mac, sizeof mac, "00:00:00:00:00:%02x", (unsigned)LimitadorMac::CAPACIDAD);
-  TEST_ASSERT_FALSE(lim.permitir(mac, 200));
+  // Llena y todas dentro de su segundo: la nueva espera y las de antes siguen limitadas.
+  TEST_ASSERT_FALSE(lim.permitir("aa:aa:aa:aa:aa:aa", 500));
+  TEST_ASSERT_FALSE(lim.permitir("00:00:00:00:00:00", 500));
+  TEST_ASSERT_FALSE(lim.permitir("00:00:00:00:00:00", 1099));
+  // Cumplido el segundo de la más vieja (la 00, vista en 100), la nueva entra en su lugar.
+  TEST_ASSERT_TRUE(lim.permitir("aa:aa:aa:aa:aa:aa", 1100));
+  TEST_ASSERT_FALSE(lim.permitir("aa:aa:aa:aa:aa:aa", 1200));
+  // La 01 (vista en 101) sigue limitada hasta 1101.
+  TEST_ASSERT_FALSE(lim.permitir("00:00:00:00:00:01", 1100));
 }
 
 int main() {
