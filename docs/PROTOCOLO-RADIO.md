@@ -13,12 +13,14 @@ Contrato entre el firmware de la ESP32 (`firmware/deck-radio/`) y quien lo lea: 
 | `t` | Campos | Cuándo |
 |---|---|---|
 | `hola` | `v` (int, 1), `fw` (string), `chip` (string), `caps` (lista: `"wifi"`, `"ble"`) | Al arrancar y como respuesta a `{"c":"hola"}` |
-| `wifi` | `bssid` (`"aa:bb:cc:dd:ee:ff"`), `ssid` (string; vacío si está oculto), `ch` (1–14), `rssi` (int, dBm), `auth` (`open`, `wep`, `wpa`, `wpa2`, `wpa3`, `wpa2-ent` u `otro`), `ts` (ms desde el arranque) | Una línea por red en cada barrido |
-| `ble` | `mac`, `name` (string; vacío si no hay), `rssi`, `ts` | Por dispositivo, **a lo más una vez por segundo** por `mac` |
+| `wifi` | `bssid` (`"aa:bb:cc:dd:ee:ff"`), `ssid` (string; vacío si está oculto), `ch` (1–14), `rssi` (int negativo, dBm), `auth` (`open`, `wep`, `wpa`, `wpa2`, `wpa3`, `wpa2-ent` u `otro`), `ts` (ms desde el arranque) | Una línea por red en cada barrido |
+| `ble` | `mac` (`"aa:bb:cc:dd:ee:ff"`), `name` (string; vacío si no hay), `rssi` (int negativo, dBm), `ts` | Por dispositivo, **a lo más una vez por segundo** por `mac` |
 | `fin` | `tipo` (`wifi` o `ble`), `n` (cuántos se reportaron), `ms` (duración) | Al terminar un barrido |
 | `estado` | `escaneo` (`wifi`, `ble`, `ambos` o `parado`), `canal` (0 = todos), `uptime` (s), `vbat_mv` (int o `null`) | Cada 5 s y como respuesta a `{"c":"estado"}` |
 | `ok` | `c` (la orden aceptada) | Después de cada orden válida |
 | `error` | `cod` (`orden_invalida`, `json_invalido`, `fuera_de_rango` o `interno`), `msg` (string) | Ante una orden mala o un fallo |
+
+`bssid` y `mac` van siempre en minúsculas. `rssi` es siempre un entero negativo: un 0 o un valor positivo no se emite.
 
 `vbat_mv` es la tensión de la batería del deck, leída con un divisor en un ADC. En la v1 vale `null` mientras no haya divisor conectado: nunca se inventa un valor.
 
@@ -39,6 +41,7 @@ Al arrancar, el firmware queda en `escaneo: "ambos"` y `canal: 0`, y emite `hola
 ## Reglas para el host
 - Ignorar sin caerse las líneas que no son JSON, los `t` desconocidos y los campos de más. Contarlos y mostrarlos como «líneas descartadas».
 - Si pasan más de 10 s sin ninguna línea, mostrar la radio como «sin respuesta». Si el puerto desaparece, mostrarla como «desconectada» y reintentar cada 2 s.
+- Al abrir el puerto, mandar `{"c":"hola"}` y esperar la respuesta; no depender del `hola` del arranque.
 - Si `hola.v` es distinto de 1: mostrar «versión de protocolo no soportada» y no interpretar el resto.
 
 ## Ejemplos
