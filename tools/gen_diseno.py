@@ -1,3 +1,4 @@
+# Uso: python3 -I tools/gen_diseno.py . tools/diseno-plantilla.md  (regenera DISENO-VISUAL.md y las maquetas, y revisa contrastes)
 """Genera docs/img/*.svg y rellena docs/DISENO-VISUAL.md desde la plantilla.
 Fuente única de la paleta: si cambia un color, se cambia acá y se vuelve a correr."""
 import re, sys, os

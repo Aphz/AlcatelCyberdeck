@@ -1,0 +1,237 @@
+# Diseño visual del Cyberdeck
+
+Identidad visual del deck: paleta, tipografía, formas, distribución de la barra, el lanzador, los avisos y Radar, y los valores listos para copiar en sway, foot, fuzzel y mako. Responde a la tarea 3 del plan y al principio 8 de [`ENTORNO-GRAFICO.md`](ENTORNO-GRAFICO.md) (§4).
+
+La pantalla es de 10", 1280×800 en horizontal y 149 ppi. El deck se usa en terreno, de noche y a pleno sol, con el teclado físico.
+
+## 1. La idea: libreta de terreno
+
+El deck es una tablet de descarte que se convierte en instrumento de medición. La identidad sale de eso. Toma prestadas dos cosas del trabajo de campo en Latinoamérica:
+
+- **La libreta de terreno** del topógrafo o del geólogo: papel crudo, tinta oscura, casilleros que se llenan a mano, reglas graduadas. De ahí salen el fondo cálido, la letra de máquina y las formas: reglas, casilleros y placas.
+- **Los pigmentos y minerales de la región**, que dan nombre y tono a los colores de estado: el **cobre** y su mineral, la **crisocola**; la grana **cochinilla**, el **achiote** y el **añil**. Cada color tiene un trabajo fijo (§2) y nunca va solo: siempre lo acompaña una palabra.
+
+La letra es **Fira Mono**. Fira se dibujó para Firefox OS, un sistema para teléfonos baratos que se lanzó en 2013 en muchos países de Latinoamérica, con equipos como el Alcatel OneTouch Fire, y que después se abandonó. Es la letra de un sistema descartado puesta en un Alcatel descartado.
+
+### Lo que no es
+
+| Referencia | Cómo se ve | Qué hace distinto el deck |
+|---|---|---|
+| Cheip OS | Tarjetas muy redondeadas (radios de 18 a 28 px en su código), negro y blanco puros, efecto vidrio, roles de color tipo Material | Todo recto, opaco y cálido; letra monoespaciada; sin tarjetas |
+| sway e i3 por defecto | Azul `#285577` para el foco, barras de título con texto, barra negra con letra blanca | Sin barras de título, borde de foco cobre, barra café con etiquetas en minúscula |
+| «Hacker» verde sobre negro | Verde fósforo, letra que cae, negro puro | No hay verde en la interfaz; el fondo es tinta de nogal, no negro |
+| Cyberpunk de neón | Morado y cian que brillan, degradados, resplandor | Sin brillo, sin degradados ni transparencias; pigmentos mate |
+
+La temperatura (café oscuro, crema, ocre) recuerda de lejos a Gruvbox, un tema común en sway. Lo que diferencia al deck no es el color sino las formas de §4: la placa, el lomo, la regla, el casillero y la tecla.
+
+## 2. Paleta
+
+Hay dos temas con los mismos nombres de color:
+
+- **Noche** (el predeterminado): fondo oscuro y cálido. Molesta poco a la vista en la oscuridad y se lee con el brillo bajo (`Super+F5`).
+- **Sol**: fondo de papel y tinta casi negra. Con sol directo, la pantalla transmisiva refleja la luz y un fondo claro se lee mejor que uno oscuro. Los colores son más oscuros para que el contraste no baje del mínimo.
+
+{{PALETA}}
+
+Reglas:
+
+1. **El color nunca va solo.** Cada estado se escribe además con palabras («conectada», «open», `?`), para leerlo con reflejos o con daltonismo.
+2. **`línea` no se usa para texto.** Solo para bordes y divisores (≥ 3:1).
+3. **Sin transparencias, degradados ni sombras.** Si lima falla, sway dibuja con la CPU (pixman, D2) y cada mezcla cuesta cuadros por segundo. Además, al sol una sombra no se ve y un degradado se lava.
+
+### 2.1 Contraste
+
+Razón de contraste WCAG 2.x (luminancia relativa), calculada con `python3 -I` sobre los valores de arriba, no estimada. Mínimo: 4,5:1 para todo texto; 3:1 para bordes que separan cosas. Todos los pares cumplen.
+
+{{CONTRASTE}}
+
+El ANSI 0 («negro») es el tono de fondo de cada tema, no un color de texto: así el texto negro sobre un color (la barra de tmux, que por defecto es negra sobre verde, o las barras de htop) se lee en los dos temas. Por eso `\e[30m` sobre el fondo por defecto no se ve, como pasa en casi todos los temas. Los colores 1 a 15 están pensados como texto sobre `fondo`. Usados como fondo con otro texto encima (`\e[4Xm`), el contraste no se garantiza.
+
+## 3. Tipografía
+
+**Fira Mono**, paquete de Alpine **`font-fira-mono-otf`** (paquete 4.301-r1 en Alpine edge, 382 KB instalado; es lo que tiene que agregar `deck-ui` a sus dependencias). Trae tres pesos: Regular (400), Medium (500) y Bold (700). El nombre para fontconfig es `Fira Mono`.
+
+Por qué esta y no otra:
+
+- Es monoespaciada y tabular: las columnas de BSSID, MAC, canal y dBm quedan alineadas sin trucos.
+- Cubre el español completo (ñ, tildes, ¿, ¡) y los signos que usa la interfaz (`·`, `…`, `−`).
+- Pesa casi nada. Las alternativas que se miraron en el índice de Alpine: Iosevka (`font-iosevka-base`, 512 MB instalado: descartada por peso); JetBrains Mono (bien hecha, pero es la cara de las herramientas de programación de escritorio); DejaVu Sans Mono (es la letra de respaldo de todo Linux, o sea, el aspecto genérico); Terminus (es de mapa de bits y solo sirve para la consola); IBM Plex Mono (en Alpine solo viene en su versión Nerd Font).
+
+### Tamaños
+
+Hay **un solo tamaño en toda la interfaz: 16 px**. La jerarquía se marca con el peso y el color, no con el tamaño. En una pantalla de 10" eso deja más filas de datos y evita títulos grandes que no aportan.
+
+| Dónde | Letra | px (lógicos, escala 1) | pt en la config |
+|---|---|---|---|
+| Terminal (foot) | Fira Mono Regular | 16 | 12 |
+| Barra (swaybar) | Fira Mono Regular; escritorio actual en Medium | 16 | 12 |
+| Lanzador (fuzzel) | Fira Mono Regular | 16 | 12 |
+| Avisos (mako) | Fira Mono; el resumen en Bold | 16 | 12 |
+| Radar (Slint) | Fira Mono; encabezados y estados en Medium | 16 | (Slint usa px: `font-size: 16px`) |
+
+Cómo se relacionan px y pt:
+
+- Las herramientas convierten pt a px a **96 dpi lógicos**: 12 pt × 96 / 72 = **16 px**, con sway en escala 1. Esa es la equivalencia del principio 3 de la spec («16 px y foot en 12 pt»).
+- En el vidrio, a 149 ppi, 16 px miden **2,7 mm** (unos 7,7 pt físicos). La altura de la x de Fira Mono es de 1,4 mm, parecida a la de un notebook de 13" a la misma distancia.
+- **foot y fuzzel llevan `dpi-aware=no`.** Si no, fuzzel (que viene en `auto`) usaría los 149 ppi reales y 12 pt se verían como 24,8 px. foot ya viene en `no`, pero se fija igual para que no dependa de la versión.
+- Si en la fase 2 no se lee bien a 50 cm, se sube **todo** a 13 pt (17,3 px), no solo una parte.
+
+## 4. Formas, bordes y espaciado
+
+**Esquinas rectas en todo** (radio 0): ventanas, barra, lanzador, avisos y Radar. Es lo que sway dibuja de por sí, y así todo calza.
+
+| Grosor | Para qué |
+|---|---|
+| 1 px | Divisores, marco de las teclas, marco del casillero `?`, campo de filtro |
+| 2 px | Borde del lanzador y de los avisos; raya de arriba del panel con foco en Radar |
+| 3 px | Borde de ventana (cobre con foco, `línea` sin foco); lomo de la fila elegida |
+
+**Espaciado** en pasos de 4 px: 4, 8, 12, 16 y 24. Filas de lista de 28 px. Barra de 30 px. Hueco entre ventanas: 4 px (`gaps inner 4`). Margen interior de paneles: 12 px. Margen de foot: 8 px.
+
+**Las cinco formas propias** (la firma del deck):
+
+1. **Placa:** lo activo es un rectángulo lleno de color con texto `fondo` encima. Por ejemplo, el escritorio actual, la pestaña con foco, la selección del lanzador o el estado de la radio.
+2. **Lomo:** una raya cobre de 3 px a la izquierda de la fila elegida, como la pestaña de una libreta.
+3. **Regla:** las escalas son reglas graduadas con marcas: la de canales del 1 al 14 y la de señal, de −100 a −30 dBm.
+4. **Casillero:** un dato que no se midió es un `?` en achiote dentro de un marco de 1 px, como un casillero vacío del formulario.
+5. **Tecla:** los atajos se dibujan como teclas: la letra dentro de un marco de 1 px, con la acción al lado en `texto-2`.
+
+## 5. Distribución
+
+### 5.1 Barra de estado
+
+Va **arriba**, con 30 px de alto y fondo `fondo-2`. Arriba porque el borde de abajo queda junto a la bisagra de la concha, y lo más probable es que el labio del teclado lo tape en parte. Se confirma al montar la tablet en la carcasa.
+
+| Zona | Qué muestra | Cómo se ve |
+|---|---|---|
+| Izquierda | Escritorios (`1`…`5`, solo los que tienen ventanas) y el modo de atajos si hay uno activo | Escritorio actual: placa cobre con el número en Medium. Los demás: número en `texto-2`. Urgente: placa cochinilla. Modo: placa achiote |
+| Centro | Fecha y hora: `mié 09 dic 21:40`. Mientras abre algo pesado (principio 5), `21:40 · abriendo radar…` | `texto`. Si el año es anterior a 2026, la hora es un casillero `?` |
+| Derecha | `radio`, `wifi`, `luz` y `bat`, en ese orden | Etiqueta en minúscula en `texto-2` y valor en `texto`. Radio conectada: el valor (`C6`, `CP210x`, `CH34x`) en crisocola. Sin radio: `radio 0` |
+
+**Cómo se ve el `?`:** la etiqueta sigue en `texto-2` y el valor es un `?` en achiote dentro de un marco achiote de 1 px. Por ejemplo, `bat ?` hasta que exista la medición de tensión (R8). El `?` no es un error: es un casillero que falta llenar. Por eso va en achiote y no en cochinilla.
+
+**Valores** que escribe `deck-status` (tarea 4): `radio` lleva los nombres cortos separados por espacio, o `0`. `wifi` lleva el nombre de la interfaz (`wlan0`) o `no`. `luz` lleva el porcentaje o `?`. `bat` lleva `carga`, `descarga`, `llena` o `?`, según `/sys/class/power_supply/*/status`.
+
+swaybar no tiene una zona central: pone los escritorios a la izquierda y todo el estado a la derecha. Para que la hora quede al centro, `deck-status` usa el **protocolo JSON de swaybar** (i3bar) con anchos fijos:
+
+- Cada bloque de la derecha tiene `min_width` fijo, dado como texto (`"radio C6 CH34x"`, `"wifi wlan0"`, `"luz 100%"`, `"bat descarga"`). Así la barra no salta cuando cambia un valor.
+- El bloque de la hora va primero, con `"align": "center"` y un `min_width` de `1280 − 2 × D` px, donde D es el ancho de todo lo que queda a su derecha. Con Fira Mono a 16 px, D ≈ 546 px y el ancho de la hora queda en ≈ 188 px. Si cambia la letra o los bloques, se recalcula en la fase 2.
+- Los bloques llevan `"separator": false` y `"separator_block_width": 16`, para separarlos con aire y no con rayas.
+
+Un bloque con valor desconocido se ve así:
+
+```json
+{"name":"bat","markup":"pango","full_text":"<span foreground=\"#B4A68F\">bat</span> ?",
+ "color":"#E6B547","border":"#E6B547","border_top":1,"border_bottom":1,"border_left":1,"border_right":1,
+ "min_width":"bat descarga","separator":false,"separator_block_width":16}
+```
+
+Los colores van en el tema noche; en sol se usan los de la columna «Sol». Si `deck-status` escribe texto plano en vez de JSON, la barra igual funciona, pero todo sale en `texto`, sin marcos y con la hora a la derecha.
+
+### 5.2 Lanzador (fuzzel)
+
+- Cae **desde la barra, centrado arriba**, como una ficha: 40 caracteres de ancho y 8 filas, con un borde cobre de 2 px.
+- El prompt es **`/ `**, la misma tecla que filtra en Radar: en el deck, `/` siempre es «buscar».
+- Las letras que coinciden van en cobre. La fila elegida es una placa cobre con texto `fondo`.
+- Sin iconos: ahorra memoria y el deck habla con palabras.
+- El menú de energía (`deck-energia`, fuzzel en modo dmenu) usa el mismo aspecto.
+
+### 5.3 Avisos (mako)
+
+- Aparecen **arriba a la derecha, bajo la barra**, justo debajo de los indicadores de radio y batería, que son los que más avisos generan. Tienen 360 px de ancho y se ven 3 a la vez como máximo.
+- Cada aviso tiene tres líneas: quién lo manda (en `texto-2`), el resumen (en Bold) y el detalle.
+- La urgencia se ve en el borde y en el tiempo:
+  - baja: borde `línea`, dura 4 s;
+  - normal: borde cobre, dura 6 s;
+  - crítica: borde cochinilla y no se va sola.
+
+### 5.4 Radar
+
+![Maqueta de Radar](img/radar-maqueta.svg)
+
+Radar ocupa toda la pantalla bajo la barra (`Super+R`, y `Super+F` si hay otra ventana). De arriba hacia abajo:
+
+**1. Estado de la radio** (franja de 44 px en `fondo-2`). A la izquierda va una **placa** con el estado, en un color aparte, como pide E1:
+
+| Estado | Cuándo (según el protocolo) | Placa |
+|---|---|---|
+| `conectada` | Llegan líneas y `hola.v` es 1 | crisocola |
+| `sin respuesta` | Pasan más de 10 s sin ninguna línea | achiote |
+| `desconectada` | El puerto desapareció; se reintenta cada 2 s | cochinilla |
+| `versión no soportada` | `hola.v` es distinto de 1 | cochinilla |
+
+Después de la placa vienen, en `texto-2` con el valor en `texto`: el chip y el firmware (de `hola`), el modo de `escaneo`, el `canal` (`todos` si es 0) y el tiempo `activa` (de `uptime`). `vbat` muestra el casillero `?` mientras `vbat_mv` sea `null`.
+
+A la derecha van las `descartadas` (líneas que no se entendieron; si son más de 0, el número va en achiote) y el contador de **fps**, en `texto-2`. El contador se muestra y se oculta con `F12`, y parte oculto.
+
+**2. Dos paneles lado a lado:** Wi-Fi a la izquierda (755 px) y BLE a la derecha (510 px). Así se ve todo de un vistazo, sin cambiar de modo. `Tab` pasa el foco de un panel al otro. El panel con foco lleva una raya cobre de 2 px arriba, y su cabecera muestra el total (`23 redes`), el orden actual (`orden: señal`) y el campo de filtro.
+
+- **Regla de canales** (solo Wi-Fi): las marcas del 1 al 14, con una barrita sobre cada canal que muestra cuántas redes hay en él. Así se ve de un golpe qué canal está lleno.
+  - `c` pide un número del 0 al 14 y Enter. Radar manda `{"c":"canal","n":…}`.
+  - El canal fijo se marca con una placa cobre sobre su número, y la cabecera dice `canal 6`. El 0 vuelve a `todos`.
+- **Columnas Wi-Fi:**
+  - `señal`: una regla de 48 px (−100 a −30 dBm, relleno cobre) y el valor en dBm;
+  - `red`;
+  - `bssid`;
+  - `ch`;
+  - `seguridad`;
+  - `visto`: segundos desde la última línea de esa red, medidos en el deck.
+- **Columnas BLE:** `señal`, `nombre`, `mac` y `visto`.
+- **Casos especiales:**
+  - SSID oculto: `(oculta)` en `texto-2`.
+  - SSID que no es UTF-8: `hex:` y el valor de `ssid_hex`, en `texto-2`.
+  - BLE sin nombre: `(sin nombre)` en `texto-2`.
+  - SSID de más de 20 caracteres: se corta con `…`.
+- **`seguridad`** muestra el valor tal cual lo manda el protocolo (`open`, `wep`, `wpa`, `wpa2`, `wpa3`, `wpa2-ent` u `otro`), porque es una auditoría. `open` va en achiote y `wep` en cochinilla, los dos en Medium; el resto, en `texto-2`.
+- **Fila elegida:** fondo `fondo-3` con el **lomo** cobre. Se mueve con las flechas o tocándola.
+- **`s`** ordena por señal. Si se aprieta de nuevo, vuelve al orden de llegada. La cabecera dice cuál está activo.
+- **`/`** convierte el campo de filtro del panel con foco en una entrada con borde cobre: `/ casa` y al lado `4 de 23`. Filtra por `red` y `bssid` en Wi-Fi, y por `nombre` y `mac` en BLE. `Esc` lo limpia.
+- **Si la radio se desconecta**, la lista no se borra. Se queda con lo último que se vio, todo en `texto-2`, y la columna `visto` sigue contando. Así se nota que el dato envejece y no se inventa nada.
+
+**3. Pie con las teclas** (36 px en `fondo-2`): `s` ordenar, `/` filtrar, `c` canal, `Tab` wifi/ble, `Esc` limpiar, `F12` fps, y a la derecha `Super+?` atajos. Cada tecla va dibujada como tecla.
+
+Los colores y tamaños de Radar salen de la misma tabla de §2: en Slint se declaran como un `global Tema` con los once tokens, para que noche y sol se cambien en un solo lugar.
+
+### 5.5 Escritorio
+
+![Maqueta del escritorio](img/escritorio-maqueta.svg)
+
+La maqueta muestra la barra, dos `foot` lado a lado (el de la izquierda con foco, con borde cobre; el de la derecha con borde `línea`), los 16 colores ANSI, el lanzador abierto con `/ ra` y un aviso normal arriba a la derecha.
+
+## 6. Valores para copiar
+
+Noche es el tema predeterminado. Para pasar a sol, se cambian los bloques de color por los de sol y se recarga: `swaymsg reload` (sway y barra) y `makoctl reload` (avisos). foot y fuzzel toman el cambio la próxima vez que se abren. Un atajo para alternar los temas no está en §4.1; si se quiere, se agrega en `deck-ui`.
+
+### sway y swaybar
+
+{{SWAY_NOCHE}}
+
+{{SWAY_SOL}}
+
+### foot
+
+{{FOOT_NOCHE}}
+
+{{FOOT_SOL}}
+
+### fuzzel
+
+fuzzel pide los colores como `RRGGBBAA`, sin `#`.
+
+{{FUZZEL_NOCHE}}
+
+{{FUZZEL_SOL}}
+
+### mako
+
+{{MAKO_NOCHE}}
+
+{{MAKO_SOL}}
+
+## 7. Pendiente de comprobar en la tablet (fase 2)
+
+1. **Legibilidad a 50 cm**, de noche con el brillo bajo y al sol con el tema sol. Si falla, todo pasa a 13 pt (§3).
+2. **foot 1.28** (la versión de Alpine edge): confirmar con `foot --check-config` que la sección se llama `[colors]`. Las versiones recientes tienen dos temas que se alternan en caliente, y quizá con otro nombre de sección.
+3. **fuzzel 1.15:** confirmar que acepta `anchor=top`, `y-margin` y `dpi-aware=no` (`fuzzel --check-config`).
+4. **Centro de la barra:** medir que la hora quede centrada con Fira Mono y ajustar el `min_width` de §5.1.
+5. **Fira Mono en pantalla:** revisar que `0` y `O`, y `1`, `l` e `I`, se distingan bien en los SSID.
