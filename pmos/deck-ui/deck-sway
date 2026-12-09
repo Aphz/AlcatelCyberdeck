@@ -1,0 +1,22 @@
+#!/bin/sh
+# deck-sway: lanza sway con el giro de /etc/deck/rotacion (DECK_ROT, spec §4.2).
+# sway no lee archivos sueltos, así que el giro se escribe como un include
+# en $XDG_RUNTIME_DIR/deck-rot.conf, que /etc/sway/deck/config incluye.
+# Lo llama greetd (/etc/greetd/deck.toml).
+
+rot=90
+[ -r /etc/deck/rotacion ] && read -r rot < /etc/deck/rotacion
+case $rot in
+	0) rot=normal ;;
+	90|180|270) ;;
+	*) echo "deck-sway: giro '$rot' no válido en /etc/deck/rotacion, uso 90" >&2; rot=90 ;;
+esac
+
+: "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"
+export XDG_RUNTIME_DIR
+# foot y fuzzel buscan su config primero en ~/.config y después aquí
+XDG_CONFIG_DIRS=/etc/deck/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}
+export XDG_CONFIG_DIRS
+
+printf 'output * transform %s\n' "$rot" > "$XDG_RUNTIME_DIR/deck-rot.conf"
+exec sway -c /etc/sway/deck/config "$@"

@@ -1,0 +1,15 @@
+Super+Enter          terminal (foot)
+Super+D              lanzador
+Super+R              radar
+Super+← ↑ → ↓        mover el foco
+Super+Shift+flechas  mover la ventana
+Super+1 … 5          escritorios
+Super+F              pantalla completa
+Super+Q              cerrar la ventana
+Super+Shift+Q        apagar, reiniciar o volver a Android
+Super+?              esta ayuda
+Super+F5 / F6        bajar / subir el brillo
+Super+Espacio        teclado latam ↔ us
+Super+L              bloquear
+Power                bloquear y apagar la pantalla
+Ctrl+Alt+F2          consola de texto de respaldo

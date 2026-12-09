@@ -1,0 +1,24 @@
+# Sesión gráfica del deck: greetd entra solo como «user» y lanza sway.
+# Si sway se cae se reinicia; con 3 caídas en 60 s pasa a la consola de
+# respaldo en tty2, que usa fbcon y no la GPU (spec §4.6 y §5 D5).
+[Unit]
+Description=Sesión gráfica del deck (greetd y sway)
+After=systemd-user-sessions.service getty@tty1.service
+Conflicts=getty@tty1.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+OnFailure=deck-respaldo@tty2.service
+
+[Service]
+ExecStart=greetd --config /etc/greetd/deck.toml
+Restart=on-failure
+# Guarda la marca de greetd (ver /etc/greetd/deck.toml); se vacía en cada reinicio
+RuntimeDirectory=deck-sesion
+# R4: proteger la sesión ante falta de memoria (lo heredan sway y sus apps)
+OOMScoreAdjust=-500
+IgnoreSIGPIPE=no
+SendSIGHUP=yes
+KeyringMode=shared
+
+[Install]
+WantedBy=multi-user.target

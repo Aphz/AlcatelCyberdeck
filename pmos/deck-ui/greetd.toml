@@ -1,0 +1,23 @@
+# /etc/greetd/deck.toml — entra solo como «user» y lanza sway (spec §5 D5).
+# Va con --config desde deck-sesion.service, para no pisar el config.toml
+# del paquete greetd.
+
+[general]
+# greetd corre initial_session una sola vez por arranque y lo marca en este
+# archivo. Vive en el RuntimeDirectory de deck-sesion.service, que systemd
+# vacía en cada reinicio de la unidad: así cada reinicio vuelve a entrar a sway.
+runfile = "/run/deck-sesion/greetd.run"
+
+[terminal]
+vt = 1
+
+[initial_session]
+command = "deck-sway"
+user = "user"
+
+# Sin pantalla de ingreso: si sway termina, greetd pasa a esta sesión, que
+# sale de inmediato. greetd se cierra con error y deck-sesion.service decide:
+# reinicia o, tras 3 caídas en 60 s, pasa a la consola de tty2.
+[default_session]
+command = "false"
+user = "user"

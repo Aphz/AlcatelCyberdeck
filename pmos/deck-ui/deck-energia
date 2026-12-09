@@ -1,0 +1,12 @@
+#!/bin/sh
+# deck-energia: menú de energía (Super+Shift+Q), con fuzzel en modo dmenu.
+# El arranque normal va a la partición boot, que es Android. Linux vive en
+# recovery, así que «Reiniciar» pide recovery al reiniciar: solo funciona si
+# el kernel del port tiene reboot-mode; si no, el equipo vuelve a Android.
+
+op=$(printf '%s\n' Apagar Reiniciar 'Volver a Android' Cancelar | fuzzel --dmenu --lines 4) || exit 0
+case $op in
+	Apagar) exec systemctl poweroff ;;
+	Reiniciar) exec systemctl reboot --reboot-argument=recovery ;;
+	'Volver a Android') exec systemctl reboot ;;
+esac

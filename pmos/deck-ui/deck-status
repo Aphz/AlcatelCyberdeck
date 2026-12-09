@@ -1,0 +1,136 @@
+#!/bin/sh
+# deck-status: estado de la barra (swaybar) con el protocolo JSON de i3bar.
+# El formato de cada bloque sale tal cual de docs/DISENO-VISUAL.md §5.1.
+#
+# Uso: deck-status            bucle cada 2 s (status_command de sway)
+#      deck-status --una-vez  una sola línea de bloques, sin cabecera (pruebas)
+#
+# Para las pruebas se pueden cambiar las raíces y la hora:
+#   DECK_SYSFS  en vez de /sys
+#   DECK_DEV    en vez de /dev
+#   DECK_FECHA  en vez de `date '+%Y %m %d %u %H:%M'`, por ejemplo "2026 12 09 3 21:40"
+
+SYS=${DECK_SYSFS:-/sys}
+DEV=${DECK_DEV:-/dev}
+# Orden de los globs estable, sin depender del idioma del sistema
+LC_ALL=C
+export LC_ALL
+
+# Tema noche
+TEXTO='#EDE4D3'
+TEXTO2='#B4A68F'
+ACHIOTE='#E6B547'
+CRISOCOLA='#63C7B2'
+
+MARCO='"border":"'$ACHIOTE'","border_top":1,"border_bottom":1,"border_left":1,"border_right":1'
+
+# hora: "mié 09 dic 21:40", o el casillero ? si el año es anterior a 2026
+# (sin RTC confiable ni red, la hora no se conoce).
+hora() {
+	# shellcheck disable=SC2086 # se separa a propósito en campos
+	set -- ${DECK_FECHA:-$(date '+%Y %m %d %u %H:%M')}
+	case $1 in [0-9][0-9][0-9][0-9]) ;; *) set -- 0 ;; esac
+	if [ "$#" -ne 5 ] || [ "$1" -lt 2026 ]; then
+		printf '{"name":"hora","full_text":" ? ","color":"%s",%s,"separator":false,"separator_block_width":139}' "$ACHIOTE" "$MARCO"
+		return
+	fi
+	case $4 in
+		1) d=lun ;; 2) d=mar ;; 3) d=mié ;; 4) d=jue ;; 5) d=vie ;; 6) d=sáb ;; *) d=dom ;;
+	esac
+	case $2 in
+		01) m=ene ;; 02) m=feb ;; 03) m=mar ;; 04) m=abr ;; 05) m=may ;; 06) m=jun ;;
+		07) m=jul ;; 08) m=ago ;; 09) m=sep ;; 10) m=oct ;; 11) m=nov ;; *) m=dic ;;
+	esac
+	printf '{"name":"hora","full_text":"%s %s %s %s","color":"%s","min_width":283,"align":"center","separator":false,"separator_block_width":16}' "$d" "$3" "$m" "$5" "$TEXTO"
+}
+
+# Radios por /dev/serial/by-id (docs/PROTOCOLO-RADIO.md). Los nombres reales
+# son del tipo usb-Silicon_Labs_CP2102_..., por eso el glob es CP210*.
+# Otros adaptadores serie no son radios conocidas y no se cuentan.
+radios() {
+	r=''
+	for f in "$DEV"/serial/by-id/*; do
+		[ -e "$f" ] || continue
+		case ${f##*/} in
+			usb-Espressif*) r="$r C6" ;;
+			usb-Silicon_Labs_CP210*) r="$r CP210x" ;;
+			usb-1a86_*) r="$r CH34x" ;;
+		esac
+	done
+	echo "${r# }"
+}
+
+wifi() {
+	for f in "$SYS"/class/net/wlan*; do
+		[ -e "$f" ] && { echo "${f##*/}"; return; }
+	done
+	echo no
+}
+
+luz() {
+	for d in "$SYS"/class/backlight/*; do
+		[ -r "$d/brightness" ] && [ -r "$d/max_brightness" ] || continue
+		read -r b < "$d/brightness"
+		read -r m < "$d/max_brightness"
+		case $b in ''|*[!0-9]*) continue ;; esac
+		case $m in ''|*[!0-9]*|0) continue ;; esac
+		echo "$((b * 100 / m))%"
+		return
+	done
+	echo '?'
+}
+
+bat() {
+	for f in "$SYS"/class/power_supply/*/status; do
+		[ -r "$f" ] || continue
+		read -r s < "$f"
+		case $s in
+			Charging) echo carga ;;
+			Discharging) echo descarga ;;
+			Full) echo llena ;;
+			*) echo '?' ;;
+		esac
+		return
+	done
+	echo '?'
+}
+
+# indicador NOMBRE VALOR COLOR VALOR_MAS_LARGO ANCHO_ETIQUETA_CON_? [ultimo]
+# Dos bloques: etiqueta pegada (separator_block_width 0) y valor. Con ?, el
+# valor va enmarcado sin min_width y la etiqueta absorbe el ancho que sobra.
+indicador() {
+	sep=',"separator_block_width":16'
+	[ "$6" = ultimo ] && sep=''
+	if [ "$2" = '?' ]; then
+		printf ',{"name":"%s","instance":"etiqueta","full_text":"%s ","color":"%s","min_width":%s,"align":"right","separator":false,"separator_block_width":0}' "$1" "$1" "$TEXTO2" "$5"
+		printf ',{"name":"%s","instance":"valor","full_text":" ? ","color":"%s",%s,"separator":false%s}' "$1" "$ACHIOTE" "$MARCO" "$sep"
+	else
+		printf ',{"name":"%s","instance":"etiqueta","full_text":"%s ","color":"%s","min_width":"%s ","separator":false,"separator_block_width":0}' "$1" "$1" "$TEXTO2" "$1"
+		printf ',{"name":"%s","instance":"valor","full_text":"%s","color":"%s","min_width":"%s","align":"left","separator":false%s}' "$1" "$2" "$3" "$4" "$sep"
+	fi
+}
+
+linea() {
+	r=$(radios)
+	color=$CRISOCOLA
+	[ -n "$r" ] || { r=0; color=$TEXTO; }
+	printf '['
+	hora
+	indicador radio "$r" "$color" 'C6 CH34x' 98
+	indicador wifi "$(wifi)" "$TEXTO" wlan0 59
+	indicador luz "$(luz)" "$TEXTO" '100%' 40
+	indicador bat "$(bat)" "$TEXTO" descarga 78 ultimo
+	printf ']\n'
+}
+
+if [ "$1" = --una-vez ]; then
+	linea
+	exit 0
+fi
+
+printf '{"version":1}\n[\n[]\n'
+while :; do
+	printf ','
+	linea
+	sleep 2
+done

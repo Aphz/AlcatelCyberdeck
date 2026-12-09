@@ -1,0 +1,17 @@
+#!/bin/sh
+# deck-check: avisa si el kernel que arrancó (grabado en recovery) no calza
+# con los módulos del rootfs en la microSD (riesgo R6 de ENTORNO-GRAFICO.md).
+# Es solo un aviso: siempre sale con 0 para no frenar la sesión.
+# DECK_MODULOS cambia /lib/modules, para las pruebas.
+
+mods=${DECK_MODULOS:-/lib/modules}
+r=$(uname -r)
+[ -d "$mods/$r" ] && exit 0
+
+hay=$(ls "$mods" 2>/dev/null | tr '\n' ' ')
+msg="El kernel $r no tiene módulos en $mods (hay: ${hay:-nada}). Instala el linux-cyberdeck de la misma versión."
+echo "deck-check: $msg" >&2
+if command -v notify-send >/dev/null 2>&1; then
+	notify-send -u critical -a deck-check "Kernel y módulos no calzan" "$msg"
+fi
+exit 0
