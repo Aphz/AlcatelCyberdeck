@@ -1,0 +1,84 @@
+# Contributor: AlcatelCyberdeck
+pkgname=deck-ui
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="Entorno gráfico del cyberdeck: sway, barra, lanzador, avisos y sesión con greetd"
+url="https://github.com/Aphz/AlcatelCyberdeck"
+arch="noarch"
+license="MIT"
+depends="
+	brightnessctl
+	font-fira-mono-otf
+	foot
+	fuzzel
+	greetd
+	libnotify
+	mako
+	polkit
+	sway
+	swaybg
+	swayidle
+	swaylock
+	tmux
+	"
+# La prueba (test/test_deck_status.sh) corre fuera de abuild, en el repo
+options="!check"
+source="
+	deck-sway
+	deck-status
+	deck-check
+	deck-energia
+	sway.conf
+	colores.conf
+	rotacion
+	foot.ini
+	fuzzel.ini
+	mako.conf
+	greetd.toml
+	deck-sesion.service
+	deck-respaldo@.service
+	deck-ui.preset
+	logind-deck-ui.conf
+	ayuda-atajos.txt
+	"
+builddir="$srcdir"
+
+package() {
+	for f in deck-sway deck-status deck-check deck-energia; do
+		install -Dm755 "$srcdir"/$f "$pkgdir"/usr/bin/$f
+	done
+
+	install -Dm644 "$srcdir"/sway.conf "$pkgdir"/etc/sway/deck/config
+	install -Dm644 "$srcdir"/colores.conf "$pkgdir"/etc/sway/deck/config.d/colores.conf
+	install -Dm644 "$srcdir"/rotacion "$pkgdir"/etc/deck/rotacion
+	install -Dm644 "$srcdir"/foot.ini "$pkgdir"/etc/deck/xdg/foot/foot.ini
+	install -Dm644 "$srcdir"/fuzzel.ini "$pkgdir"/etc/deck/xdg/fuzzel/fuzzel.ini
+	install -Dm644 "$srcdir"/mako.conf "$pkgdir"/etc/deck/xdg/mako/config
+	install -Dm644 "$srcdir"/greetd.toml "$pkgdir"/etc/greetd/deck.toml
+
+	install -Dm644 "$srcdir"/deck-sesion.service "$pkgdir"/usr/lib/systemd/system/deck-sesion.service
+	install -Dm644 "$srcdir"/deck-respaldo@.service "$pkgdir"/usr/lib/systemd/system/deck-respaldo@.service
+	install -Dm644 "$srcdir"/deck-ui.preset "$pkgdir"/usr/lib/systemd/system-preset/80-deck-ui.preset
+	install -Dm644 "$srcdir"/logind-deck-ui.conf "$pkgdir"/usr/lib/systemd/logind.conf.d/deck-ui.conf
+
+	install -Dm644 "$srcdir"/ayuda-atajos.txt "$pkgdir"/usr/share/deck-ui/ayuda-atajos.txt
+}
+
+sha512sums="
+454acfc2834a1f8cc25f0d5f323a3c93d15b5df1858f5fbc51a4df4c8880e5ffe9d7c9e16f761157c42ed7780ab331228f44cece846cf5a86c6d4ea5c7a075a1  deck-sway
+a8b0f43b0e59ce6f9f40245caf1bc16845d028054c994683b5040a2c10d9783fae4e18fae8673bf901e9b351c04273d30d4de5d243ce0d1cd3266731b77d2266  deck-status
+9a684adba5ef727467c5d8010adc6d7c749542bafe1b03e9b6dc65529d73084168835a8ce65aada668c0b137bc65a63737e4637336be24afd3aec6121304a9ba  deck-check
+fd2f2b855558ca11e709cbc4f34ccbf57b016ca1e7c02af16384066d1848a7c74d20c1908b590ba777ba1ff41d40e286e36af86a3d98fd9117bf20218e208995  deck-energia
+5332d65e270fdc48b309e11a7039f1191e208e41c9bf594d43a57a126534d49272faf12068f248366bb9ad2be4759ede16920fa916057d7c2d25d6f0c73adc66  sway.conf
+aff82a1cf8c8e3b81383d975c23dcf1e883c5414cbfa5eacb21fe7b7846734175bc53ee44459bca76f826b2823172ce7da2a3d2e85e8da70107d48436b5003ef  colores.conf
+27a7c054207418594c0ae6208c897a7553c2464cdccfae811e1cab03b48b9556c643bec5909fb824a4a8bfb5d4cff36b303cc51e4a494ab12cff6cdeeb5ea1c9  rotacion
+a73909b0bc763e6d3748cd85861390241c248debb7d4cba78baff1d5619e93d29ae89c163f2ddd9191abfbfd57cd626f363f586d84a995e1793faadcf3ad9bd7  foot.ini
+54292d8ce5332e7d47ef97c2715a7422433ea408f50a1dc265bb89a0f866016298755298b1aedc0c4641adb69fdf682a4166bf1449af415b11a428f65f282b28  fuzzel.ini
+ddda6bbc898ab377af9b6918c24c35d6c0cbbfbb725c97ef83463bed490b20c1066e9614712b87acc2a0299d2bcf3005408cbb3b67c04419d38ea485b182dbb5  mako.conf
+9a1690d962a9ff7dc74320f6209ccf545e565c7f2fcf097e13ad0c91fc8751e630fa187b975952968a67f32c386bd817a1cd17b84f1169962a5585e9b639d9eb  greetd.toml
+6d9bbc53fbdb62e1e701404dc9da8df1af62dac6d5731172bf9fd7db02b6c5964bd2a44d089ad0369dcc6958748b5069e1893c6efef49268497de4e5acba6c7d  deck-sesion.service
+b0fcf4ef14db37163b17e0cb489198c633b9d1d0a0be612370d922d6a5e5dfb902c49017fb71064c9a6880a8d6e12149c894f24d1f2fb31817eff78d9b1a25c5  deck-respaldo@.service
+3b3c4d729ad4ededf3f56c72a5ea500e94b40cea15f4479ab19c64da09745ec71441a1e4fe4fe036868629221ae61a1435fc15e445b56f230b2a44c3b878ed3e  deck-ui.preset
+323bc7db4c8a94dd00f99eb104e24067e5c631bfaaf3a54aaec398ea53b695dcff2e982a7d27ddee8f12cb70491e0394b65752e273c491417591db3f4078f57e  logind-deck-ui.conf
+74b596202fedfa2d1842c6c2000fc72de1450571df041d674c73b8fedccd069e9672595637de140b3ecb1eba54e219c5f7b796d5fb581d63ec6c172d4c33e357  ayuda-atajos.txt
+"

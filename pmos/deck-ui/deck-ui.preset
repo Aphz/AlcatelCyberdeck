@@ -1,0 +1,2 @@
+# Habilita la sesión gráfica del deck al aplicar los presets de systemd
+enable deck-sesion.service

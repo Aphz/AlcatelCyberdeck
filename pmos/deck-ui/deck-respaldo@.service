@@ -1,0 +1,10 @@
+# Consola de texto de respaldo: abre un getty en la tty de la instancia
+# (deck-respaldo@tty2) y cambia a ella. La llama deck-sesion.service con OnFailure=.
+[Unit]
+Description=Consola de respaldo en %I
+Wants=getty@%i.service
+After=getty@%i.service
+
+[Service]
+Type=oneshot
+ExecStart=sh -c 'chvt "$${1#tty}"' sh %i

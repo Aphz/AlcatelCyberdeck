@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Fira Mono, DejaVu Sans Mono, monospace" font-size="16" xml:space="preserve">
+<title>Maqueta de Radar a 1280×800, tema noche</title>
+<rect width="1280" height="800" fill="#17130F"/>
+<rect x="0" y="0" width="1280" height="30" fill="#221C16"/>
+<text x="18" y="21" fill="#B4A68F" text-anchor="middle" font-size="16">1</text>
+<text x="54" y="21" fill="#B4A68F" text-anchor="middle" font-size="16">2</text>
+<rect x="72" y="0" width="36" height="30" fill="#DB8C52"/>
+<text x="90" y="21" fill="#17130F" text-anchor="middle" font-size="16">3</text>
+<text x="640" y="21" fill="#EDE4D3" text-anchor="middle" font-size="16">mié 09 dic 21:40</text>
+<text x="797.6" y="21" fill="#B4A68F" font-size="16">radio</text>
+<text x="855.2" y="21" fill="#63C7B2" font-size="16">C6</text>
+<text x="948.0" y="21" fill="#B4A68F" font-size="16">wifi</text>
+<text x="996.0" y="21" fill="#EDE4D3" font-size="16">no</text>
+<text x="1060.0" y="21" fill="#B4A68F" font-size="16">luz</text>
+<text x="1098.4" y="21" fill="#EDE4D3" font-size="16">60%</text>
+<text x="1230.8" y="21" fill="#B4A68F" text-anchor="end" font-size="16">bat </text>
+<rect x="1231.3" y="1.5" width="35.8" height="27" fill="none" stroke="#E6B547" stroke-width="1"/>
+<text x="1244.3999999999999" y="21.0" fill="#E6B547" font-size="16">?</text>
+<rect x="5.5" y="35.5" width="1269" height="759" fill="none" stroke="#DB8C52" stroke-width="3"/>
+<rect x="7" y="37" width="1266" height="44" fill="#221C16"/>
+<rect x="19" y="47" width="121.6" height="26" fill="#63C7B2"/>
+<text x="27" y="65" fill="#17130F" font-weight="500" font-size="16">conectada</text>
+<text x="156.6" y="65" fill="#B4A68F" font-size="16">esp32c6 · deck-radio 0.1.0</text>
+<text x="431.79999999999995" y="65" fill="#B4A68F" font-size="16">escaneo</text>
+<text x="508.59999999999997" y="65" fill="#EDE4D3" font-size="16">ambos</text>
+<text x="582.1999999999999" y="65" fill="#B4A68F" font-size="16">canal</text>
+<text x="639.8" y="65" fill="#EDE4D3" font-size="16">todos</text>
+<text x="713.3999999999999" y="65" fill="#B4A68F" font-size="16">activa</text>
+<text x="780.5999999999999" y="65" fill="#EDE4D3" font-size="16">3 min</text>
+<text x="854.1999999999998" y="65" fill="#B4A68F" font-size="16">vbat</text>
+<rect x="902.6999999999998" y="48.5" width="35.8" height="23" fill="none" stroke="#E6B547" stroke-width="1"/>
+<text x="915.7999999999998" y="66.0" fill="#E6B547" font-size="16">?</text>
+<text x="1261" y="65" fill="#B4A68F" text-anchor="end" font-size="16">61 fps</text>
+<text x="1179.4" y="65" fill="#EDE4D3" text-anchor="end" font-size="16">0</text>
+<text x="1160.2" y="65" fill="#B4A68F" text-anchor="end" font-size="16">descartadas</text>
+<line x1="7" y1="81.5" x2="1273" y2="81.5" stroke="#7A6856" stroke-width="1"/>
+<rect x="7" y="82" width="755" height="36" fill="#221C16"/>
+<rect x="7" y="82" width="755" height="2" fill="#DB8C52"/>
+<text x="19" y="106" fill="#EDE4D3" font-weight="500" font-size="16">wifi</text>
+<text x="67.0" y="106" fill="#B4A68F" font-size="16">23 redes</text>
+<text x="163.0" y="106" fill="#B4A68F" font-size="16">orden: señal</text>
+<rect x="528.8" y="89" width="221.2" height="24" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="533.8" y="106" fill="#B4A68F" font-size="16">/ filtrar</text>
+<line x1="36" y1="150.5" x2="714" y2="150.5" stroke="#7A6856" stroke-width="1"/>
+<line x1="50" y1="150" x2="50" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="42" y="132" width="16" height="16" fill="#B4A68F"/>
+<text x="50" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">1</text>
+<line x1="100" y1="150" x2="100" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="92" y="144" width="16" height="4" fill="#B4A68F"/>
+<text x="100" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">2</text>
+<line x1="150" y1="150" x2="150" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="142" y="144" width="16" height="4" fill="#B4A68F"/>
+<text x="150" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">3</text>
+<line x1="200" y1="150" x2="200" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="192" y="144" width="16" height="4" fill="#B4A68F"/>
+<text x="200" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">4</text>
+<line x1="250" y1="150" x2="250" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="242" y="144" width="16" height="4" fill="#B4A68F"/>
+<text x="250" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">5</text>
+<line x1="300" y1="150" x2="300" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="292" y="128" width="16" height="20" fill="#B4A68F"/>
+<text x="300" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">6</text>
+<line x1="350" y1="150" x2="350" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="342" y="144" width="16" height="4" fill="#B4A68F"/>
+<text x="350" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">7</text>
+<line x1="400" y1="150" x2="400" y2="155" stroke="#7A6856" stroke-width="1"/>
+<text x="400" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">8</text>
+<line x1="450" y1="150" x2="450" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="442" y="140" width="16" height="8" fill="#B4A68F"/>
+<text x="450" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">9</text>
+<line x1="500" y1="150" x2="500" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="492" y="144" width="16" height="4" fill="#B4A68F"/>
+<text x="500" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">10</text>
+<line x1="550" y1="150" x2="550" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="542" y="128" width="16" height="20" fill="#B4A68F"/>
+<text x="550" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">11</text>
+<line x1="600" y1="150" x2="600" y2="155" stroke="#7A6856" stroke-width="1"/>
+<text x="600" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">12</text>
+<line x1="650" y1="150" x2="650" y2="155" stroke="#7A6856" stroke-width="1"/>
+<rect x="642" y="144" width="16" height="4" fill="#B4A68F"/>
+<text x="650" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">13</text>
+<line x1="700" y1="150" x2="700" y2="155" stroke="#7A6856" stroke-width="1"/>
+<text x="700" y="172" fill="#B4A68F" text-anchor="middle" font-size="16">14</text>
+<text x="19" y="198" fill="#B4A68F" font-size="16">señal</text>
+<text x="124" y="198" fill="#B4A68F" font-size="16">red</text>
+<text x="334" y="198" fill="#B4A68F" font-size="16">bssid</text>
+<text x="522" y="198" fill="#B4A68F" text-anchor="end" font-size="16">ch</text>
+<text x="540" y="198" fill="#B4A68F" font-size="16">seguridad</text>
+<text x="748" y="198" fill="#B4A68F" text-anchor="end" font-size="16">visto</text>
+<line x1="7" y1="206.5" x2="762" y2="206.5" stroke="#7A6856" stroke-width="1"/>
+<rect x="19" y="217" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="217" width="40" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="225" x2="25.857142857142858" y2="227" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="225" x2="32.714285714285715" y2="227" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="225" x2="39.57142857142857" y2="227" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="225" x2="46.42857142857143" y2="227" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="225" x2="53.285714285714285" y2="227" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="225" x2="60.142857142857146" y2="227" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="226" fill="#EDE4D3" text-anchor="end" font-size="16">-41</text>
+<text x="124" y="226" fill="#EDE4D3" font-size="16">casa</text>
+<text x="334" y="226" fill="#B4A68F" font-size="16">12:34:56:78:9a:bc</text>
+<text x="522" y="226" fill="#EDE4D3" text-anchor="end" font-size="16">6</text>
+<text x="540" y="226" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="226" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="19" y="245" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="245" width="36" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="253" x2="25.857142857142858" y2="255" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="253" x2="32.714285714285715" y2="255" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="253" x2="39.57142857142857" y2="255" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="253" x2="46.42857142857143" y2="255" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="253" x2="53.285714285714285" y2="255" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="253" x2="60.142857142857146" y2="255" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="254" fill="#EDE4D3" text-anchor="end" font-size="16">-48</text>
+<text x="124" y="254" fill="#EDE4D3" font-size="16">taller</text>
+<text x="334" y="254" fill="#B4A68F" font-size="16">02:5e:10:a3:44:01</text>
+<text x="522" y="254" fill="#EDE4D3" text-anchor="end" font-size="16">1</text>
+<text x="540" y="254" fill="#B4A68F" font-size="16">wpa3</text>
+<text x="748" y="254" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="19" y="273" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="273" width="31" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="281" x2="25.857142857142858" y2="283" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="281" x2="32.714285714285715" y2="283" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="281" x2="39.57142857142857" y2="283" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="281" x2="46.42857142857143" y2="283" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="281" x2="53.285714285714285" y2="283" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="281" x2="60.142857142857146" y2="283" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="282" fill="#EDE4D3" text-anchor="end" font-size="16">-55</text>
+<text x="124" y="282" fill="#B4A68F" font-size="16">(oculta)</text>
+<text x="334" y="282" fill="#B4A68F" font-size="16">0a:f2:31:00:7c:19</text>
+<text x="522" y="282" fill="#EDE4D3" text-anchor="end" font-size="16">6</text>
+<text x="540" y="282" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="282" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
+<rect x="7" y="290" width="755" height="28" fill="#2F271F"/>
+<rect x="7" y="290" width="3" height="28" fill="#DB8C52"/>
+<rect x="19" y="301" width="48" height="6" fill="#221C16"/>
+<rect x="19" y="301" width="29" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="309" x2="25.857142857142858" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="32.714285714285715" y1="309" x2="32.714285714285715" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="39.57142857142857" y1="309" x2="39.57142857142857" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="46.42857142857143" y1="309" x2="46.42857142857143" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="53.285714285714285" y1="309" x2="53.285714285714285" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="60.142857142857146" y1="309" x2="60.142857142857146" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<text x="109" y="310" fill="#EDE4D3" text-anchor="end" font-size="16">-57</text>
+<text x="124" y="310" fill="#EDE4D3" font-size="16">invitados</text>
+<text x="334" y="310" fill="#B4A68F" font-size="16">02:5e:10:a3:44:02</text>
+<text x="522" y="310" fill="#EDE4D3" text-anchor="end" font-size="16">1</text>
+<text x="540" y="310" fill="#E6B547" font-weight="500" font-size="16">open</text>
+<text x="748" y="310" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="19" y="329" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="329" width="25" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="337" x2="25.857142857142858" y2="339" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="337" x2="32.714285714285715" y2="339" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="337" x2="39.57142857142857" y2="339" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="337" x2="46.42857142857143" y2="339" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="337" x2="53.285714285714285" y2="339" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="337" x2="60.142857142857146" y2="339" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="338" fill="#EDE4D3" text-anchor="end" font-size="16">-63</text>
+<text x="124" y="338" fill="#EDE4D3" font-size="16">Biblioteca Pública</text>
+<text x="334" y="338" fill="#B4A68F" font-size="16">1e:08:c4:22:90:3d</text>
+<text x="522" y="338" fill="#EDE4D3" text-anchor="end" font-size="16">11</text>
+<text x="540" y="338" fill="#B4A68F" font-size="16">wpa2-ent</text>
+<text x="748" y="338" fill="#B4A68F" text-anchor="end" font-size="16">3 s</text>
+<rect x="19" y="357" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="357" width="23" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="365" x2="25.857142857142858" y2="367" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="365" x2="32.714285714285715" y2="367" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="365" x2="39.57142857142857" y2="367" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="365" x2="46.42857142857143" y2="367" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="365" x2="53.285714285714285" y2="367" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="365" x2="60.142857142857146" y2="367" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="366" fill="#EDE4D3" text-anchor="end" font-size="16">-66</text>
+<text x="124" y="366" fill="#EDE4D3" font-size="16">pasillo-2</text>
+<text x="334" y="366" fill="#B4A68F" font-size="16">16:9b:7e:55:01:aa</text>
+<text x="522" y="366" fill="#EDE4D3" text-anchor="end" font-size="16">11</text>
+<text x="540" y="366" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="366" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
+<rect x="19" y="385" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="385" width="22" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="393" x2="25.857142857142858" y2="395" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="393" x2="32.714285714285715" y2="395" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="393" x2="39.57142857142857" y2="395" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="393" x2="46.42857142857143" y2="395" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="393" x2="53.285714285714285" y2="395" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="393" x2="60.142857142857146" y2="395" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="394" fill="#EDE4D3" text-anchor="end" font-size="16">-68</text>
+<text x="124" y="394" fill="#EDE4D3" font-size="16">cámara-patio</text>
+<text x="334" y="394" fill="#B4A68F" font-size="16">06:aa:13:5c:e0:42</text>
+<text x="522" y="394" fill="#EDE4D3" text-anchor="end" font-size="16">3</text>
+<text x="540" y="394" fill="#F2737F" font-weight="500" font-size="16">wep</text>
+<text x="748" y="394" fill="#B4A68F" text-anchor="end" font-size="16">4 s</text>
+<rect x="19" y="413" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="413" width="21" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="421" x2="25.857142857142858" y2="423" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="421" x2="32.714285714285715" y2="423" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="421" x2="39.57142857142857" y2="423" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="421" x2="46.42857142857143" y2="423" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="421" x2="53.285714285714285" y2="423" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="421" x2="60.142857142857146" y2="423" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="422" fill="#EDE4D3" text-anchor="end" font-size="16">-70</text>
+<text x="124" y="422" fill="#EDE4D3" font-size="16">depto 302</text>
+<text x="334" y="422" fill="#B4A68F" font-size="16">2a:61:0f:88:b2:17</text>
+<text x="522" y="422" fill="#EDE4D3" text-anchor="end" font-size="16">9</text>
+<text x="540" y="422" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="422" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
+<rect x="19" y="441" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="441" width="19" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="449" x2="25.857142857142858" y2="451" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="449" x2="32.714285714285715" y2="451" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="449" x2="39.57142857142857" y2="451" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="449" x2="46.42857142857143" y2="451" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="449" x2="53.285714285714285" y2="451" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="449" x2="60.142857142857146" y2="451" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="450" fill="#EDE4D3" text-anchor="end" font-size="16">-72</text>
+<text x="124" y="450" fill="#B4A68F" font-size="16">hex:c328a0</text>
+<text x="334" y="450" fill="#B4A68F" font-size="16">3e:77:91:04:d5:60</text>
+<text x="522" y="450" fill="#EDE4D3" text-anchor="end" font-size="16">4</text>
+<text x="540" y="450" fill="#B4A68F" font-size="16">wpa</text>
+<text x="748" y="450" fill="#B4A68F" text-anchor="end" font-size="16">5 s</text>
+<rect x="19" y="469" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="469" width="18" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="477" x2="25.857142857142858" y2="479" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="477" x2="32.714285714285715" y2="479" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="477" x2="39.57142857142857" y2="479" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="477" x2="46.42857142857143" y2="479" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="477" x2="53.285714285714285" y2="479" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="477" x2="60.142857142857146" y2="479" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="478" fill="#EDE4D3" text-anchor="end" font-size="16">-74</text>
+<text x="124" y="478" fill="#EDE4D3" font-size="16">Cafe Norte</text>
+<text x="334" y="478" fill="#B4A68F" font-size="16">02:c4:9a:11:6b:e3</text>
+<text x="522" y="478" fill="#EDE4D3" text-anchor="end" font-size="16">11</text>
+<text x="540" y="478" fill="#E6B547" font-weight="500" font-size="16">open</text>
+<text x="748" y="478" fill="#B4A68F" text-anchor="end" font-size="16">3 s</text>
+<rect x="19" y="497" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="497" width="16" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="505" x2="25.857142857142858" y2="507" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="505" x2="32.714285714285715" y2="507" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="505" x2="39.57142857142857" y2="507" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="505" x2="46.42857142857143" y2="507" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="505" x2="53.285714285714285" y2="507" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="505" x2="60.142857142857146" y2="507" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="506" fill="#EDE4D3" text-anchor="end" font-size="16">-76</text>
+<text x="124" y="506" fill="#EDE4D3" font-size="16">sala-reuniones</text>
+<text x="334" y="506" fill="#B4A68F" font-size="16">0e:3a:55:c1:20:9f</text>
+<text x="522" y="506" fill="#EDE4D3" text-anchor="end" font-size="16">1</text>
+<text x="540" y="506" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="506" fill="#B4A68F" text-anchor="end" font-size="16">6 s</text>
+<rect x="19" y="525" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="525" width="15" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="533" x2="25.857142857142858" y2="535" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="533" x2="32.714285714285715" y2="535" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="533" x2="39.57142857142857" y2="535" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="533" x2="46.42857142857143" y2="535" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="533" x2="53.285714285714285" y2="535" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="533" x2="60.142857142857146" y2="535" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="534" fill="#EDE4D3" text-anchor="end" font-size="16">-78</text>
+<text x="124" y="534" fill="#EDE4D3" font-size="16">impresora_3F</text>
+<text x="334" y="534" fill="#B4A68F" font-size="16">12:9e:04:7b:33:c8</text>
+<text x="522" y="534" fill="#EDE4D3" text-anchor="end" font-size="16">6</text>
+<text x="540" y="534" fill="#B4A68F" font-size="16">otro</text>
+<text x="748" y="534" fill="#B4A68F" text-anchor="end" font-size="16">4 s</text>
+<rect x="19" y="553" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="553" width="14" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="561" x2="25.857142857142858" y2="563" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="561" x2="32.714285714285715" y2="563" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="561" x2="39.57142857142857" y2="563" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="561" x2="46.42857142857143" y2="563" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="561" x2="53.285714285714285" y2="563" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="561" x2="60.142857142857146" y2="563" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="562" fill="#EDE4D3" text-anchor="end" font-size="16">-79</text>
+<text x="124" y="562" fill="#EDE4D3" font-size="16">bodega</text>
+<text x="334" y="562" fill="#B4A68F" font-size="16">26:d0:18:aa:5e:71</text>
+<text x="522" y="562" fill="#EDE4D3" text-anchor="end" font-size="16">13</text>
+<text x="540" y="562" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="562" fill="#B4A68F" text-anchor="end" font-size="16">7 s</text>
+<rect x="19" y="581" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="581" width="13" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="589" x2="25.857142857142858" y2="591" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="589" x2="32.714285714285715" y2="591" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="589" x2="39.57142857142857" y2="591" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="589" x2="46.42857142857143" y2="591" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="589" x2="53.285714285714285" y2="591" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="589" x2="60.142857142857146" y2="591" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="590" fill="#EDE4D3" text-anchor="end" font-size="16">-81</text>
+<text x="124" y="590" fill="#EDE4D3" font-size="16">vecino</text>
+<text x="334" y="590" fill="#B4A68F" font-size="16">1a:44:b9:02:e7:0d</text>
+<text x="522" y="590" fill="#EDE4D3" text-anchor="end" font-size="16">9</text>
+<text x="540" y="590" fill="#B4A68F" font-size="16">wpa3</text>
+<text x="748" y="590" fill="#B4A68F" text-anchor="end" font-size="16">5 s</text>
+<rect x="19" y="609" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="609" width="12" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="617" x2="25.857142857142858" y2="619" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="617" x2="32.714285714285715" y2="619" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="617" x2="39.57142857142857" y2="619" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="617" x2="46.42857142857143" y2="619" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="617" x2="53.285714285714285" y2="619" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="617" x2="60.142857142857146" y2="619" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="618" fill="#EDE4D3" text-anchor="end" font-size="16">-83</text>
+<text x="124" y="618" fill="#EDE4D3" font-size="16">red_de_prueba</text>
+<text x="334" y="618" fill="#B4A68F" font-size="16">02:00:5e:00:53:01</text>
+<text x="522" y="618" fill="#EDE4D3" text-anchor="end" font-size="16">2</text>
+<text x="540" y="618" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="618" fill="#B4A68F" text-anchor="end" font-size="16">8 s</text>
+<rect x="19" y="637" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="637" width="10" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="645" x2="25.857142857142858" y2="647" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="645" x2="32.714285714285715" y2="647" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="645" x2="39.57142857142857" y2="647" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="645" x2="46.42857142857143" y2="647" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="645" x2="53.285714285714285" y2="647" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="645" x2="60.142857142857146" y2="647" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="646" fill="#EDE4D3" text-anchor="end" font-size="16">-85</text>
+<text x="124" y="646" fill="#B4A68F" font-size="16">(oculta)</text>
+<text x="334" y="646" fill="#B4A68F" font-size="16">36:81:2c:9d:40:b5</text>
+<text x="522" y="646" fill="#EDE4D3" text-anchor="end" font-size="16">11</text>
+<text x="540" y="646" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="646" fill="#B4A68F" text-anchor="end" font-size="16">9 s</text>
+<rect x="19" y="665" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="665" width="9" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="673" x2="25.857142857142858" y2="675" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="673" x2="32.714285714285715" y2="675" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="673" x2="39.57142857142857" y2="675" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="673" x2="46.42857142857143" y2="675" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="673" x2="53.285714285714285" y2="675" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="673" x2="60.142857142857146" y2="675" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="674" fill="#EDE4D3" text-anchor="end" font-size="16">-87</text>
+<text x="124" y="674" fill="#EDE4D3" font-size="16">kiosko</text>
+<text x="334" y="674" fill="#B4A68F" font-size="16">0a:7c:e1:66:19:24</text>
+<text x="522" y="674" fill="#EDE4D3" text-anchor="end" font-size="16">5</text>
+<text x="540" y="674" fill="#E6B547" font-weight="500" font-size="16">open</text>
+<text x="748" y="674" fill="#B4A68F" text-anchor="end" font-size="16">11 s</text>
+<rect x="19" y="693" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="693" width="8" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="701" x2="25.857142857142858" y2="703" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="701" x2="32.714285714285715" y2="703" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="701" x2="39.57142857142857" y2="703" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="701" x2="46.42857142857143" y2="703" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="701" x2="53.285714285714285" y2="703" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="701" x2="60.142857142857146" y2="703" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="702" fill="#EDE4D3" text-anchor="end" font-size="16">-89</text>
+<text x="124" y="702" fill="#EDE4D3" font-size="16">estación-meteo</text>
+<text x="334" y="702" fill="#B4A68F" font-size="16">22:5b:03:f8:a1:6e</text>
+<text x="522" y="702" fill="#EDE4D3" text-anchor="end" font-size="16">10</text>
+<text x="540" y="702" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="702" fill="#B4A68F" text-anchor="end" font-size="16">12 s</text>
+<rect x="19" y="721" width="48" height="6" fill="#2F271F"/>
+<rect x="19" y="721" width="5" height="6" fill="#DB8C52"/>
+<line x1="25.857142857142858" y1="729" x2="25.857142857142858" y2="731" stroke="#7A6856" stroke-width="1"/>
+<line x1="32.714285714285715" y1="729" x2="32.714285714285715" y2="731" stroke="#7A6856" stroke-width="1"/>
+<line x1="39.57142857142857" y1="729" x2="39.57142857142857" y2="731" stroke="#7A6856" stroke-width="1"/>
+<line x1="46.42857142857143" y1="729" x2="46.42857142857143" y2="731" stroke="#7A6856" stroke-width="1"/>
+<line x1="53.285714285714285" y1="729" x2="53.285714285714285" y2="731" stroke="#7A6856" stroke-width="1"/>
+<line x1="60.142857142857146" y1="729" x2="60.142857142857146" y2="731" stroke="#7A6856" stroke-width="1"/>
+<text x="109" y="730" fill="#EDE4D3" text-anchor="end" font-size="16">-92</text>
+<text x="124" y="730" fill="#EDE4D3" font-size="16">mesh-04</text>
+<text x="334" y="730" fill="#B4A68F" font-size="16">2e:90:47:1c:cd:58</text>
+<text x="522" y="730" fill="#EDE4D3" text-anchor="end" font-size="16">7</text>
+<text x="540" y="730" fill="#B4A68F" font-size="16">wpa2</text>
+<text x="748" y="730" fill="#B4A68F" text-anchor="end" font-size="16">15 s</text>
+<line x1="762.5" y1="82" x2="762.5" y2="757" stroke="#7A6856" stroke-width="1"/>
+<rect x="763" y="82" width="510" height="36" fill="#221C16"/>
+<text x="775" y="106" fill="#EDE4D3" font-weight="500" font-size="16">ble</text>
+<text x="813.4" y="106" fill="#B4A68F" font-size="16">41 equipos</text>
+<rect x="1078.2" y="89" width="182.79999999999998" height="24" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="1083.2" y="106" fill="#B4A68F" font-size="16">/ filtrar</text>
+<text x="775" y="146" fill="#B4A68F" font-size="16">señal</text>
+<text x="881" y="146" fill="#B4A68F" font-size="16">nombre</text>
+<text x="1035" y="146" fill="#B4A68F" font-size="16">mac</text>
+<text x="1261" y="146" fill="#B4A68F" text-anchor="end" font-size="16">visto</text>
+<line x1="763" y1="154.5" x2="1273" y2="154.5" stroke="#7A6856" stroke-width="1"/>
+<rect x="775" y="165" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="165" width="33" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="173" x2="781.8571428571429" y2="175" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="173" x2="788.7142857142857" y2="175" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="173" x2="795.5714285714286" y2="175" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="173" x2="802.4285714285714" y2="175" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="173" x2="809.2857142857143" y2="175" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="173" x2="816.1428571428571" y2="175" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="174" fill="#EDE4D3" text-anchor="end" font-size="16">-52</text>
+<text x="881" y="174" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="174" fill="#B4A68F" font-size="16">c2:ff:ee:00:11:22</text>
+<text x="1261" y="174" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="775" y="193" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="193" width="29" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="201" x2="781.8571428571429" y2="203" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="201" x2="788.7142857142857" y2="203" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="201" x2="795.5714285714286" y2="203" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="201" x2="802.4285714285714" y2="203" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="201" x2="809.2857142857143" y2="203" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="201" x2="816.1428571428571" y2="203" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="202" fill="#EDE4D3" text-anchor="end" font-size="16">-58</text>
+<text x="881" y="202" fill="#EDE4D3" font-size="16">reloj-A7</text>
+<text x="1035" y="202" fill="#B4A68F" font-size="16">d2:41:9a:0c:77:e1</text>
+<text x="1261" y="202" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="775" y="221" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="221" width="27" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="229" x2="781.8571428571429" y2="231" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="229" x2="788.7142857142857" y2="231" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="229" x2="795.5714285714286" y2="231" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="229" x2="802.4285714285714" y2="231" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="229" x2="809.2857142857143" y2="231" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="229" x2="816.1428571428571" y2="231" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="230" fill="#EDE4D3" text-anchor="end" font-size="16">-61</text>
+<text x="881" y="230" fill="#EDE4D3" font-size="16">audífonos</text>
+<text x="1035" y="230" fill="#B4A68F" font-size="16">e6:13:b8:52:0a:9d</text>
+<text x="1261" y="230" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="775" y="249" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="249" width="25" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="257" x2="781.8571428571429" y2="259" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="257" x2="788.7142857142857" y2="259" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="257" x2="795.5714285714286" y2="259" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="257" x2="802.4285714285714" y2="259" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="257" x2="809.2857142857143" y2="259" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="257" x2="816.1428571428571" y2="259" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="258" fill="#EDE4D3" text-anchor="end" font-size="16">-64</text>
+<text x="881" y="258" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="258" fill="#B4A68F" font-size="16">f2:70:2d:c4:18:3b</text>
+<text x="1261" y="258" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
+<rect x="775" y="277" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="277" width="23" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="285" x2="781.8571428571429" y2="287" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="285" x2="788.7142857142857" y2="287" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="285" x2="795.5714285714286" y2="287" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="285" x2="802.4285714285714" y2="287" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="285" x2="809.2857142857143" y2="287" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="285" x2="816.1428571428571" y2="287" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="286" fill="#EDE4D3" text-anchor="end" font-size="16">-66</text>
+<text x="881" y="286" fill="#EDE4D3" font-size="16">sensor-temp</text>
+<text x="1035" y="286" fill="#B4A68F" font-size="16">c6:5a:01:9e:b3:47</text>
+<text x="1261" y="286" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="775" y="305" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="305" width="23" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="313" x2="781.8571428571429" y2="315" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="313" x2="788.7142857142857" y2="315" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="313" x2="795.5714285714286" y2="315" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="313" x2="802.4285714285714" y2="315" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="313" x2="809.2857142857143" y2="315" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="313" x2="816.1428571428571" y2="315" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="314" fill="#EDE4D3" text-anchor="end" font-size="16">-67</text>
+<text x="881" y="314" fill="#EDE4D3" font-size="16">Teclado BT</text>
+<text x="1035" y="314" fill="#B4A68F" font-size="16">da:08:6f:31:c2:90</text>
+<text x="1261" y="314" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="775" y="333" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="333" width="21" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="341" x2="781.8571428571429" y2="343" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="341" x2="788.7142857142857" y2="343" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="341" x2="795.5714285714286" y2="343" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="341" x2="802.4285714285714" y2="343" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="341" x2="809.2857142857143" y2="343" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="341" x2="816.1428571428571" y2="343" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="342" fill="#EDE4D3" text-anchor="end" font-size="16">-69</text>
+<text x="881" y="342" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="342" fill="#B4A68F" font-size="16">ce:93:24:e8:5b:06</text>
+<text x="1261" y="342" fill="#B4A68F" text-anchor="end" font-size="16">3 s</text>
+<rect x="775" y="361" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="361" width="20" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="369" x2="781.8571428571429" y2="371" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="369" x2="788.7142857142857" y2="371" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="369" x2="795.5714285714286" y2="371" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="369" x2="802.4285714285714" y2="371" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="369" x2="809.2857142857143" y2="371" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="369" x2="816.1428571428571" y2="371" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="370" fill="#EDE4D3" text-anchor="end" font-size="16">-71</text>
+<text x="881" y="370" fill="#EDE4D3" font-size="16">parlante</text>
+<text x="1035" y="370" fill="#B4A68F" font-size="16">e2:1d:c7:40:9a:6c</text>
+<text x="1261" y="370" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
+<rect x="775" y="389" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="389" width="19" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="397" x2="781.8571428571429" y2="399" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="397" x2="788.7142857142857" y2="399" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="397" x2="795.5714285714286" y2="399" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="397" x2="802.4285714285714" y2="399" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="397" x2="809.2857142857143" y2="399" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="397" x2="816.1428571428571" y2="399" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="398" fill="#EDE4D3" text-anchor="end" font-size="16">-73</text>
+<text x="881" y="398" fill="#EDE4D3" font-size="16">tag-llaves</text>
+<text x="1035" y="398" fill="#B4A68F" font-size="16">f6:b4:58:13:0e:d7</text>
+<text x="1261" y="398" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="775" y="417" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="417" width="17" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="425" x2="781.8571428571429" y2="427" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="425" x2="788.7142857142857" y2="427" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="425" x2="795.5714285714286" y2="427" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="425" x2="802.4285714285714" y2="427" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="425" x2="809.2857142857143" y2="427" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="425" x2="816.1428571428571" y2="427" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="426" fill="#EDE4D3" text-anchor="end" font-size="16">-75</text>
+<text x="881" y="426" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="426" fill="#B4A68F" font-size="16">c2:0f:a6:7d:31:e8</text>
+<text x="1261" y="426" fill="#B4A68F" text-anchor="end" font-size="16">4 s</text>
+<rect x="775" y="445" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="445" width="16" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="453" x2="781.8571428571429" y2="455" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="453" x2="788.7142857142857" y2="455" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="453" x2="795.5714285714286" y2="455" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="453" x2="802.4285714285714" y2="455" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="453" x2="809.2857142857143" y2="455" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="453" x2="816.1428571428571" y2="455" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="454" fill="#EDE4D3" text-anchor="end" font-size="16">-76</text>
+<text x="881" y="454" fill="#EDE4D3" font-size="16">pulsera</text>
+<text x="1035" y="454" fill="#B4A68F" font-size="16">de:62:13:9b:a0:45</text>
+<text x="1261" y="454" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
+<rect x="775" y="473" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="473" width="15" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="481" x2="781.8571428571429" y2="483" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="481" x2="788.7142857142857" y2="483" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="481" x2="795.5714285714286" y2="483" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="481" x2="802.4285714285714" y2="483" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="481" x2="809.2857142857143" y2="483" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="481" x2="816.1428571428571" y2="483" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="482" fill="#EDE4D3" text-anchor="end" font-size="16">-78</text>
+<text x="881" y="482" fill="#EDE4D3" font-size="16">sensor-puerta</text>
+<text x="1035" y="482" fill="#B4A68F" font-size="16">ea:39:d4:06:7c:12</text>
+<text x="1261" y="482" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
+<rect x="775" y="501" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="501" width="14" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="509" x2="781.8571428571429" y2="511" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="509" x2="788.7142857142857" y2="511" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="509" x2="795.5714285714286" y2="511" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="509" x2="802.4285714285714" y2="511" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="509" x2="809.2857142857143" y2="511" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="509" x2="816.1428571428571" y2="511" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="510" fill="#EDE4D3" text-anchor="end" font-size="16">-80</text>
+<text x="881" y="510" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="510" fill="#B4A68F" font-size="16">d6:c8:51:2e:94:3a</text>
+<text x="1261" y="510" fill="#B4A68F" text-anchor="end" font-size="16">5 s</text>
+<rect x="775" y="529" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="529" width="13" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="537" x2="781.8571428571429" y2="539" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="537" x2="788.7142857142857" y2="539" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="537" x2="795.5714285714286" y2="539" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="537" x2="802.4285714285714" y2="539" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="537" x2="809.2857142857143" y2="539" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="537" x2="816.1428571428571" y2="539" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="538" fill="#EDE4D3" text-anchor="end" font-size="16">-81</text>
+<text x="881" y="538" fill="#EDE4D3" font-size="16">TV-living</text>
+<text x="1035" y="538" fill="#B4A68F" font-size="16">fa:24:9e:b7:03:5d</text>
+<text x="1261" y="538" fill="#B4A68F" text-anchor="end" font-size="16">3 s</text>
+<rect x="775" y="557" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="557" width="12" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="565" x2="781.8571428571429" y2="567" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="565" x2="788.7142857142857" y2="567" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="565" x2="795.5714285714286" y2="567" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="565" x2="802.4285714285714" y2="567" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="565" x2="809.2857142857143" y2="567" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="565" x2="816.1428571428571" y2="567" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="566" fill="#EDE4D3" text-anchor="end" font-size="16">-83</text>
+<text x="881" y="566" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="566" fill="#B4A68F" font-size="16">ca:7b:30:e5:16:a9</text>
+<text x="1261" y="566" fill="#B4A68F" text-anchor="end" font-size="16">6 s</text>
+<rect x="775" y="585" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="585" width="10" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="593" x2="781.8571428571429" y2="595" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="593" x2="788.7142857142857" y2="595" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="593" x2="795.5714285714286" y2="595" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="593" x2="802.4285714285714" y2="595" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="593" x2="809.2857142857143" y2="595" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="593" x2="816.1428571428571" y2="595" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="594" fill="#EDE4D3" text-anchor="end" font-size="16">-85</text>
+<text x="881" y="594" fill="#EDE4D3" font-size="16">bici-luz</text>
+<text x="1035" y="594" fill="#B4A68F" font-size="16">e6:05:6a:d1:c9:72</text>
+<text x="1261" y="594" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
+<rect x="775" y="613" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="613" width="10" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="621" x2="781.8571428571429" y2="623" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="621" x2="788.7142857142857" y2="623" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="621" x2="795.5714285714286" y2="623" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="621" x2="802.4285714285714" y2="623" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="621" x2="809.2857142857143" y2="623" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="621" x2="816.1428571428571" y2="623" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="622" fill="#EDE4D3" text-anchor="end" font-size="16">-86</text>
+<text x="881" y="622" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="622" fill="#B4A68F" font-size="16">d2:9c:f3:28:4b:e7</text>
+<text x="1261" y="622" fill="#B4A68F" text-anchor="end" font-size="16">8 s</text>
+<rect x="775" y="641" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="641" width="8" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="649" x2="781.8571428571429" y2="651" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="649" x2="788.7142857142857" y2="651" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="649" x2="795.5714285714286" y2="651" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="649" x2="802.4285714285714" y2="651" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="649" x2="809.2857142857143" y2="651" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="649" x2="816.1428571428571" y2="651" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="650" fill="#EDE4D3" text-anchor="end" font-size="16">-88</text>
+<text x="881" y="650" fill="#EDE4D3" font-size="16">termo-04</text>
+<text x="1035" y="650" fill="#B4A68F" font-size="16">ee:51:07:96:2a:3f</text>
+<text x="1261" y="650" fill="#B4A68F" text-anchor="end" font-size="16">4 s</text>
+<rect x="775" y="669" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="669" width="7" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="677" x2="781.8571428571429" y2="679" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="677" x2="788.7142857142857" y2="679" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="677" x2="795.5714285714286" y2="679" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="677" x2="802.4285714285714" y2="679" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="677" x2="809.2857142857143" y2="679" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="677" x2="816.1428571428571" y2="679" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="678" fill="#EDE4D3" text-anchor="end" font-size="16">-90</text>
+<text x="881" y="678" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="678" fill="#B4A68F" font-size="16">fa:e3:6d:41:b0:18</text>
+<text x="1261" y="678" fill="#B4A68F" text-anchor="end" font-size="16">9 s</text>
+<rect x="775" y="697" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="697" width="5" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="705" x2="781.8571428571429" y2="707" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="705" x2="788.7142857142857" y2="707" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="705" x2="795.5714285714286" y2="707" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="705" x2="802.4285714285714" y2="707" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="705" x2="809.2857142857143" y2="707" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="705" x2="816.1428571428571" y2="707" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="706" fill="#EDE4D3" text-anchor="end" font-size="16">-92</text>
+<text x="881" y="706" fill="#EDE4D3" font-size="16">mouse</text>
+<text x="1035" y="706" fill="#B4A68F" font-size="16">ce:2a:95:7f:e8:04</text>
+<text x="1261" y="706" fill="#B4A68F" text-anchor="end" font-size="16">3 s</text>
+<rect x="775" y="725" width="48" height="6" fill="#2F271F"/>
+<rect x="775" y="725" width="3" height="6" fill="#DB8C52"/>
+<line x1="781.8571428571429" y1="733" x2="781.8571428571429" y2="735" stroke="#7A6856" stroke-width="1"/>
+<line x1="788.7142857142857" y1="733" x2="788.7142857142857" y2="735" stroke="#7A6856" stroke-width="1"/>
+<line x1="795.5714285714286" y1="733" x2="795.5714285714286" y2="735" stroke="#7A6856" stroke-width="1"/>
+<line x1="802.4285714285714" y1="733" x2="802.4285714285714" y2="735" stroke="#7A6856" stroke-width="1"/>
+<line x1="809.2857142857143" y1="733" x2="809.2857142857143" y2="735" stroke="#7A6856" stroke-width="1"/>
+<line x1="816.1428571428571" y1="733" x2="816.1428571428571" y2="735" stroke="#7A6856" stroke-width="1"/>
+<text x="865" y="734" fill="#EDE4D3" text-anchor="end" font-size="16">-95</text>
+<text x="881" y="734" fill="#B4A68F" font-size="16">(sin nombre)</text>
+<text x="1035" y="734" fill="#B4A68F" font-size="16">de:46:b1:0a:73:cd</text>
+<text x="1261" y="734" fill="#B4A68F" text-anchor="end" font-size="16">12 s</text>
+<rect x="7" y="757" width="1266" height="36" fill="#221C16"/>
+<line x1="7" y1="757.5" x2="1273" y2="757.5" stroke="#7A6856" stroke-width="1"/>
+<rect x="19.5" y="765.5" width="21.6" height="21" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="25.5" y="781" fill="#EDE4D3" font-size="16">s</text>
+<text x="48.6" y="781" fill="#B4A68F" font-size="16">ordenar</text>
+<rect x="140.3" y="765.5" width="21.6" height="21" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="146.3" y="781" fill="#EDE4D3" font-size="16">/</text>
+<text x="169.4" y="781" fill="#B4A68F" font-size="16">filtrar</text>
+<rect x="261.1" y="765.5" width="21.6" height="21" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="267.1" y="781" fill="#EDE4D3" font-size="16">c</text>
+<text x="290.20000000000005" y="781" fill="#B4A68F" font-size="16">canal</text>
+<rect x="362.70000000000005" y="765.5" width="40.8" height="21" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="368.70000000000005" y="781" fill="#EDE4D3" font-size="16">Tab</text>
+<text x="411.00000000000006" y="781" fill="#B4A68F" font-size="16">wifi/ble</text>
+<rect x="512.3000000000001" y="765.5" width="40.8" height="21" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="518.3000000000001" y="781" fill="#EDE4D3" font-size="16">Esc</text>
+<text x="560.6" y="781" fill="#B4A68F" font-size="16">limpiar</text>
+<rect x="652.3000000000001" y="765.5" width="40.8" height="21" fill="#17130F" stroke="#7A6856" stroke-width="1"/>
+<text x="658.3000000000001" y="781" fill="#EDE4D3" font-size="16">F12</text>
+<text x="700.6" y="781" fill="#B4A68F" font-size="16">fps</text>
+<text x="1261" y="781" fill="#B4A68F" text-anchor="end" font-size="16">Super+? atajos</text>
+</svg>
