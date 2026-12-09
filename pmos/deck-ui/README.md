@@ -58,7 +58,9 @@ Todo esto está **sin probar**. Se comprueba en la fase 3 con `kill -9` de sway 
 
 La unidad se habilita con el preset (`systemctl preset deck-sesion.service`, o `preset-all` al armar el rootfs).
 
-## Apagar y reiniciar como `user`
+## Apagar y volver a Android como `user`
+
+El menú de energía (`deck-energia`, `Super+Shift+Q`) tiene **Apagar**, **Volver a Android** y **Cancelar**. No tiene «Reiniciar»: el port no tiene reboot-mode, así que un reinicio no puede pedir `recovery` y terminaría en Android igual que «Volver a Android». Se agrega cuando el port tenga reboot-mode.
 
 `deck-energia` corre `systemctl poweroff` y `systemctl reboot` sin root. logind se los permite a una sesión local y activa, que es la que abre greetd, por la política que trae systemd (`org.freedesktop.login1.policy`, con `allow_active=yes`). Para eso hace falta polkit, que está en `depends`; no hace falta ninguna regla propia. Se comprueba en la fase 5 con el menú de energía.
 

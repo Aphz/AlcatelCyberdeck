@@ -6,7 +6,7 @@ Super+Shift+flechas  mover la ventana
 Super+1 … 5          escritorios
 Super+F              pantalla completa
 Super+Q              cerrar la ventana
-Super+Shift+Q        apagar, reiniciar o volver a Android
+Super+Shift+Q        apagar o volver a Android
 Super+?              esta ayuda
 Super+F5 / F6        bajar / subir el brillo
 Super+Espacio        teclado latam ↔ us
