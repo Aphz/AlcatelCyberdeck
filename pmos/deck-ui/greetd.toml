@@ -17,7 +17,7 @@ user = "user"
 
 # Sin pantalla de ingreso: si sway termina, greetd pasa a esta sesión, que
 # sale de inmediato. greetd se cierra con error y deck-sesion.service decide:
-# reinicia o, tras 3 caídas en 60 s, pasa a la consola de tty2.
+# reinicia o, tras 3 arranques en 60 s, pasa a la consola de tty2.
 [default_session]
 command = "false"
 user = "user"

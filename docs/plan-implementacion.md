@@ -2,7 +2,7 @@
 
 Spec: [`docs/ENTORNO-GRAFICO.md`](ENTORNO-GRAFICO.md) (v2) y [`docs/PROTOCOLO-RADIO.md`](PROTOCOLO-RADIO.md).
 
-> **Nota:** Lo construido difiere en detalles del texto de las tareas (unidad propia en vez de drop-in, Wi-Fi por `wireless/`, JSON i3bar); la referencia es `pmos/deck-ui/README.md` y la spec.
+> **Nota:** Lo construido difiere en detalles del texto de las tareas (unidad propia en vez de drop-in, Wi-Fi por `wireless/`, JSON i3bar, menú de energía sin «Reiniciar»); la referencia es `pmos/deck-ui/README.md` y la spec.
 
 ## Global Constraints
 - Los documentos y comentarios van en **español de Chile**, claros y sin relleno.
