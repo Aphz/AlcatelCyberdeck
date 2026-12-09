@@ -1,0 +1,3 @@
+__pycache__/
+.superpowers/
+# .pio/, .local/ y local.ini del firmware ya los ignora firmware/deck-radio/.gitignore
