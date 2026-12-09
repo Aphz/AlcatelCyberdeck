@@ -47,17 +47,26 @@ hora() {
 # Radios por /dev/serial/by-id (docs/PROTOCOLO-RADIO.md). Los nombres reales
 # son del tipo usb-Silicon_Labs_CP2102_..., por eso el glob es CP210*.
 # Otros adaptadores serie no son radios conocidas y no se cuentan.
+# Si los nombres pasan de 8 caracteres (el ancho de "C6 CH34x"), va la cuenta.
 radios() {
 	r=''
+	n=0
 	for f in "$DEV"/serial/by-id/*; do
 		[ -e "$f" ] || continue
 		case ${f##*/} in
 			usb-Espressif*) r="$r C6" ;;
 			usb-Silicon_Labs_CP210*) r="$r CP210x" ;;
 			usb-1a86_*) r="$r CH34x" ;;
+			*) continue ;;
 		esac
+		n=$((n + 1))
 	done
-	echo "${r# }"
+	r=${r# }
+	if [ ${#r} -gt 8 ]; then
+		r="$n radios"
+		[ "$n" -gt 9 ] && r="$n rad"
+	fi
+	echo "$r"
 }
 
 # Wi-Fi: toda interfaz con directorio wireless/, también las de nombre wlx…

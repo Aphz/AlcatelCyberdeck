@@ -177,16 +177,16 @@ Va **arriba**, con 30 px de alto y fondo `fondo-2`. Arriba porque el borde de ab
 |---|---|---|
 | Izquierda | Escritorios (`1`…`5`, solo los que tienen ventanas) y el modo de atajos si hay uno activo | Escritorio actual: placa cobre con el número en Regular. Los demás: número en `texto-2`. Urgente: placa cochinilla. Modo: placa achiote |
 | Centro | Fecha y hora: `mié 09 dic 21:40`. Mientras abre algo pesado (principio 5), `21:40 · abriendo radar…` | `texto`. Si el año es anterior a 2026, la hora es un casillero `?` |
-| Derecha | `radio`, `wifi`, `luz` y `bat`, en ese orden | Etiqueta en minúscula en `texto-2` y valor en `texto`. Radio conectada: el valor (`C6`, `CP210x`, `CH34x`) en crisocola. Sin radio: `radio 0` |
+| Derecha | `radio`, `wifi`, `luz` y `bat`, en ese orden | Etiqueta en minúscula en `texto-2` y valor en `texto`. Radio conectada: el valor (`C6`, `CP210x`, `CH34x` o la cuenta, como `3 radios`) en crisocola. Sin radio: `radio 0` |
 
-**Cómo se ve el `?`:** la etiqueta sigue en `texto-2` y el valor es un `?` en achiote dentro de un marco achiote de 1 px. Por ejemplo, `bat ?` hasta que exista la medición de tensión (R8). El `?` no es un error: es un casillero que falta llenar. Por eso va en achiote y no en cochinilla.
+**Cómo se ve el `?`:** la etiqueta sigue en `texto-2` y el valor es un `?` en achiote dentro de un marco achiote de 1 px. Por ejemplo, `bat ?` con el elevador externo del deck, hasta tener el divisor en la ESP32 (R8). El `?` no es un error: es un casillero que falta llenar. Por eso va en achiote y no en cochinilla.
 
-**Valores** que escribe `deck-status` (tarea 4): `radio` lleva los nombres cortos separados por espacio, o `0`. `wifi` lleva el nombre de la interfaz (`wlan0`) o `no`. `luz` lleva el porcentaje o `?`. `bat` lleva `carga`, `descarga`, `llena` o `?`, según `/sys/class/power_supply/*/status`.
+**Valores** que escribe `deck-status` (tarea 4): `radio` lleva los nombres cortos separados por espacio, o `0`. Si los nombres juntos pasan de 8 caracteres, que es el ancho del valor (`C6 CH34x`), lleva la cuenta: `2 radios`, `3 radios`; desde 10, `10 rad`. Así nunca se pasa del ancho fijo. `wifi` lleva el nombre de la interfaz (`wlan0`) o `no`. `luz` lleva el porcentaje o `?`. `bat` lleva `carga`, `descarga`, `llena` o `?`. Mientras la tablet use su batería propia, `bat` sale de `power_supply/*/status`; con el elevador externo del deck pasa a `?` hasta tener el divisor en la ESP32 (R8 de la spec).
 
 swaybar no tiene una zona central: pone los escritorios a la izquierda y todo el estado a la derecha. Para que la hora quede al centro, `deck-status` usa el **protocolo JSON de swaybar** (i3bar) con anchos fijos:
 
 - **Cada indicador son dos bloques:** la etiqueta (`"bat "`, con espacio al final, en `texto-2`) y el valor. La etiqueta lleva `"separator_block_width": 0` para quedar pegada al valor; el valor lleva `"separator_block_width": 16`. Todos llevan `"separator": false`: se separan con aire, no con rayas.
-- **Ancho fijo por indicador**, para que la barra no salte cuando cambia un valor: 14, 10, 8 y 12 caracteres (`radio C6 CH34x`, `wifi wlan0`, `luz 100%`, `bat descarga`).
+- **Ancho fijo por indicador**, para que la barra no salte cuando cambia un valor: 14, 10, 8 y 12 caracteres (`radio C6 CH34x` o `radio 3 radios`, `wifi wlan0`, `luz 100%`, `bat descarga`).
   - Con valor conocido, la etiqueta lleva `min_width` igual a su texto y el valor lleva `min_width` con el valor más largo (`"C6 CH34x"`, `"wlan0"`, `"100%"`, `"descarga"`), alineado a la izquierda.
   - Con `?`, el valor es `" ? "` con el marco y **sin** `min_width`, para que el marco abrace al `?`. swaybar le suma a un bloque con borde 1 px de borde y 3 px de margen por lado: el bloque mide 3 caracteres + 8 px (≈ 37 px). Lo que sobra pasa a la etiqueta, como número en px y con `"align": "right"`, así queda pegada al marco: `radio` 98, `wifi` 59, `luz` 40, `bat` 78. Con eso el indicador mide lo mismo con valor o con `?`, y la barra no salta.
 - **La hora va primero**, con `"align": "center"` y `min_width` = `1280 − 2 × D` px. D es todo lo que queda a la derecha del bloque de la hora: `status_edge_padding` (12), cuatro `separator_block_width` de 16 (después de la hora, de `radio`, de `wifi` y de `luz`; el último bloque no lleva) y los 44 caracteres de los indicadores, a 9,6 px cada uno con Fira Mono a 16 px. Da D = 498 px y un `min_width` de **283 px** para la hora. Si cambia la letra o los bloques, se recalcula.
@@ -288,7 +288,7 @@ Noche es el tema predeterminado. Para pasar a sol, se cambian los bloques de col
 ### sway y swaybar
 
 ```
-# pmos/deck-ui/sway/config.d/colores.conf — tema noche
+# pmos/deck-ui/colores.conf (/etc/sway/deck/config.d/colores.conf) — tema noche
 default_border pixel 3
 default_floating_border pixel 3
 gaps inner 4
@@ -325,7 +325,7 @@ bar {
 ```
 
 ```
-# pmos/deck-ui/sway/config.d/colores.conf — tema sol
+# pmos/deck-ui/colores.conf (/etc/sway/deck/config.d/colores.conf) — tema sol
 default_border pixel 3
 default_floating_border pixel 3
 gaps inner 4
@@ -470,7 +470,7 @@ border=84400Fff
 ### mako
 
 ```ini
-# pmos/deck-ui/mako/config — tema noche
+# pmos/deck-ui/mako.conf (/etc/deck/xdg/mako/config) — tema noche
 font=Fira Mono 12
 border-size=2
 border-radius=0
@@ -496,7 +496,7 @@ default-timeout=0
 ```
 
 ```ini
-# pmos/deck-ui/mako/config — tema sol
+# pmos/deck-ui/mako.conf (/etc/deck/xdg/mako/config) — tema sol
 format=<span foreground="#4D4134">%a</span>\n<b>%s</b>\n%b
 background-color=#E8DFCC
 text-color=#18130E

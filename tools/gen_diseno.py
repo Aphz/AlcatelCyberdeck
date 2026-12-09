@@ -85,7 +85,7 @@ def tabla_contraste():
 def bloque_sway(tema):
     p = T[tema]
     return f"""```
-# pmos/deck-ui/sway/config.d/colores.conf — tema {tema}
+# pmos/deck-ui/colores.conf (/etc/sway/deck/config.d/colores.conf) — tema {tema}
 default_border pixel 3
 default_floating_border pixel 3
 gaps inner 4
@@ -192,7 +192,7 @@ format=<span foreground="{p['texto2']}">%a</span>\\n<b>%s</b>\\n%b
 """ if tema == 'noche' else f"""format=<span foreground="{p['texto2']}">%a</span>\\n<b>%s</b>\\n%b
 """
     return f"""```ini
-# pmos/deck-ui/mako/config — tema {tema}
+# pmos/deck-ui/mako.conf (/etc/deck/xdg/mako/config) — tema {tema}
 {cab}background-color={p['fondo2']}
 text-color={p['texto']}
 border-color={p['cobre']}
@@ -245,7 +245,7 @@ def casillero(s, x, y, etiqueta, valor='?'):
     return vx + marco(s, vx, y-17, 24, valor)
 
 # barra: bloques de la derecha (etiqueta, ancho total en caracteres), separación y borde
-BLOQUES = [('radio', 14), ('wifi', 10), ('luz', 8), ('bat', 12)]  # "radio C6 CH34x", "wifi wlan0", "luz 100%", "bat descarga"
+BLOQUES = [('radio', 14), ('wifi', 10), ('luz', 8), ('bat', 12)]  # "radio C6 CH34x" (o "radio 3 radios"), "wifi wlan0", "luz 100%", "bat descarga"
 SEP, EDGE = 16, 12
 BARRA_D = EDGE + len(BLOQUES)*SEP + sum(a for _, a in BLOQUES)*CH  # todo lo que queda a la derecha de la hora
 BARRA_W = 1280 - 2*BARRA_D
