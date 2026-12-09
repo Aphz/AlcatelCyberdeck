@@ -229,13 +229,20 @@ class S:
                 f'font-family="{FAM}" font-size="16" xml:space="preserve">\n<title>{escape(titulo)}</title>\n'
                 f'<rect width="1280" height="800" fill="{P["fondo"]}"/>\n' + '\n'.join(s.o) + '\n</svg>\n')
 
+MARCO = 2*(1 + 3)  # swaybar (render.c): un bloque con borde suma 1 px de borde y 3 px de margen por lado
+
+def marco(s, x, y_sup, alto, valor='?'):
+    """Bloque " ? " con marco achiote como lo dibuja swaybar: 3 px de margen entre el texto y el borde."""
+    w = (len(valor)+2)*CH + MARCO
+    s.rect(x+0.5, y_sup+0.5, w-1, alto-1, stroke=P['achiote'])
+    s.text(x + MARCO/2 + CH, y_sup + alto/2 + 6, valor, P['achiote'])
+    return w
+
 def casillero(s, x, y, etiqueta, valor='?'):
     """Etiqueta en texto-2 y valor desconocido en un marco achiote de 1 px."""
     s.text(x, y, etiqueta, P['texto2'])
-    vx = x + (len(etiqueta)+1)*CH  # el marco abraza " ? ": un espacio a cada lado
-    s.rect(vx, y-16, (len(valor)+2)*CH, 22, stroke=P['achiote'])
-    s.text(vx+CH, y, valor, P['achiote'])
-    return vx + (len(valor)+2)*CH
+    vx = x + (len(etiqueta)+1)*CH
+    return vx + marco(s, vx, y-17, 24, valor)
 
 # barra: bloques de la derecha (etiqueta, ancho total en caracteres), separación y borde
 BLOQUES = [('radio', 14), ('wifi', 10), ('luz', 8), ('bat', 12)]  # "radio C6 CH34x", "wifi wlan0", "luz 100%", "bat descarga"
@@ -243,6 +250,13 @@ SEP, EDGE = 16, 12
 BARRA_D = EDGE + len(BLOQUES)*SEP + sum(a for _, a in BLOQUES)*CH  # todo lo que queda a la derecha de la hora
 BARRA_W = 1280 - 2*BARRA_D
 assert BARRA_W >= len('21:40 · abriendo radar…')*CH  # el aviso «abriendo…» cabe sin correr la hora
+ANCHO_SIN = 3*CH + MARCO  # bloque " ? " con marco
+ETIQUETA_PX = {et: round(a*CH - ANCHO_SIN) for et, a in BLOQUES}  # min_width de la etiqueta cuando el valor es ?
+for et, a in BLOQUES:  # con valor o con ?, el indicador mide lo mismo (medio px de redondeo)
+    assert abs(ETIQUETA_PX[et] + ANCHO_SIN - a*CH) <= 0.5, et
+# hora ?: el hueco tras el bloque deja el centro del marco en x = 640
+HUECO_HORA = 1280 - (BARRA_D - SEP) - 640 - ANCHO_SIN/2
+assert abs(1280 - (BARRA_D - SEP) - HUECO_HORA - ANCHO_SIN/2 - 640) < 0.01
 
 def barra(s, escritorios, foco):
     s.rect(0, 0, 1280, 30, P['fondo2'])
@@ -259,8 +273,10 @@ def barra(s, escritorios, foco):
     # derecha: pares etiqueta+valor con el ancho fijo de BLOQUES
     x = 1280 - BARRA_D + SEP
     for (et, ancho), val, col in zip(BLOQUES, ['C6', 'no', '60%', None], [P['crisocola'], P['texto'], P['texto'], None]):
-        if val is None:  # valor desconocido: etiqueta alineada a la derecha y marco pegado a " ? "
-            casillero(s, x + (ancho - len(et) - 4)*CH, 21, et)
+        if val is None:  # valor desconocido: etiqueta de ETIQUETA_PX alineada a la derecha y bloque con marco
+            s.text(x + ETIQUETA_PX[et], 21, et + ' ', P['texto2'], 400, 'end')
+            fin = x + ETIQUETA_PX[et] + marco(s, x + ETIQUETA_PX[et], 1, 28)
+            assert abs(fin - (x + ancho*CH)) <= 0.5
         else:
             s.text(x, 21, et, P['texto2']); s.text(x + (len(et)+1)*CH, 21, val, col)
         x += ancho*CH + SEP
@@ -447,7 +463,8 @@ open(os.path.join(img, 'escritorio-maqueta.svg'), 'w').write(escritorio())
 
 md = open(PLANTILLA).read()
 rell = {'PALETA': tabla_paleta(), 'CONTRASTE': tabla_contraste(),
-        'BARRA_D': f'{BARRA_D:.0f}', 'BARRA_W': f'{BARRA_W:.0f}', 'BARRA_HUECO': f'{SEP + (BARRA_W - 3*CH)/2:.0f}'}
+        'BARRA_D': f'{BARRA_D:.0f}', 'BARRA_W': f'{BARRA_W:.0f}', 'BARRA_HUECO': f'{HUECO_HORA:.0f}',
+        'ETIQUETA_PX': ', '.join(f'`{et}` {px}' for et, px in ETIQUETA_PX.items())}
 for tema in T:
     for k, f in [('SWAY', bloque_sway), ('FOOT', bloque_foot), ('FUZZEL', bloque_fuzzel), ('MAKO', bloque_mako)]:
         rell[f'{k}_{tema.upper()}'] = f(tema)
@@ -456,6 +473,7 @@ def sub(m):
     return rell[m.group(1)]
 md = re.sub(r'\{\{(\w+)\}\}', sub, md)
 assert '{{' not in md
+assert f'"min_width":{ETIQUETA_PX["bat"]},' in md  # el ejemplo JSON de §5.1 calza con el cálculo
 open(os.path.join(REPO, 'docs', 'DISENO-VISUAL.md'), 'w').write(md)
 
 # deriva: todo hex en el .md y en los SVG tiene que estar en la paleta validada

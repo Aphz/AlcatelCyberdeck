@@ -14,9 +14,9 @@
 <text x="996.0" y="21" fill="#EDE4D3" font-size="16">no</text>
 <text x="1060.0" y="21" fill="#B4A68F" font-size="16">luz</text>
 <text x="1098.4" y="21" fill="#EDE4D3" font-size="16">60%</text>
-<text x="1200.8" y="21" fill="#B4A68F" font-size="16">bat</text>
-<rect x="1239.2" y="5" width="28.799999999999997" height="22" fill="none" stroke="#E6B547" stroke-width="1"/>
-<text x="1248.8" y="21" fill="#E6B547" font-size="16">?</text>
+<text x="1230.8" y="21" fill="#B4A68F" text-anchor="end" font-size="16">bat </text>
+<rect x="1231.3" y="1.5" width="35.8" height="27" fill="none" stroke="#E6B547" stroke-width="1"/>
+<text x="1244.3999999999999" y="21.0" fill="#E6B547" font-size="16">?</text>
 <rect x="5.5" y="35.5" width="1269" height="759" fill="none" stroke="#DB8C52" stroke-width="3"/>
 <rect x="7" y="37" width="1266" height="44" fill="#221C16"/>
 <rect x="19" y="47" width="121.6" height="26" fill="#63C7B2"/>
@@ -29,8 +29,8 @@
 <text x="713.3999999999999" y="65" fill="#B4A68F" font-size="16">activa</text>
 <text x="780.5999999999999" y="65" fill="#EDE4D3" font-size="16">3 min</text>
 <text x="854.1999999999998" y="65" fill="#B4A68F" font-size="16">vbat</text>
-<rect x="902.1999999999998" y="49" width="28.799999999999997" height="22" fill="none" stroke="#E6B547" stroke-width="1"/>
-<text x="911.7999999999998" y="65" fill="#E6B547" font-size="16">?</text>
+<rect x="902.6999999999998" y="48.5" width="35.8" height="23" fill="none" stroke="#E6B547" stroke-width="1"/>
+<text x="915.7999999999998" y="66.0" fill="#E6B547" font-size="16">?</text>
 <text x="1261" y="65" fill="#B4A68F" text-anchor="end" font-size="16">61 fps</text>
 <text x="1179.4" y="65" fill="#EDE4D3" text-anchor="end" font-size="16">0</text>
 <text x="1160.2" y="65" fill="#B4A68F" text-anchor="end" font-size="16">descartadas</text>
