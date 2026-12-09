@@ -99,7 +99,6 @@ client.focused_inactive {p['fondo3']} {p['fondo3']} {p['texto']} {p['fondo3']} {
 client.unfocused        {p['fondo2']} {p['fondo2']} {p['texto2']} {p['fondo2']} {p['linea']}
 client.urgent           {p['cochinilla']} {p['cochinilla']} {p['fondo']} {p['cochinilla']} {p['cochinilla']}
 client.placeholder      {p['fondo']} {p['fondo']} {p['texto']} {p['fondo']} {p['fondo']}
-client.background       {p['fondo']}
 
 bar {{
     position top
@@ -233,28 +232,39 @@ class S:
 def casillero(s, x, y, etiqueta, valor='?'):
     """Etiqueta en texto-2 y valor desconocido en un marco achiote de 1 px."""
     s.text(x, y, etiqueta, P['texto2'])
-    vx = x + (len(etiqueta)+1)*CH
-    s.rect(vx-5, y-16, len(valor)*CH+10, 22, stroke=P['achiote'])
-    s.text(vx, y, valor, P['achiote'])
-    return vx + len(valor)*CH + 5
+    vx = x + (len(etiqueta)+1)*CH  # el marco abraza " ? ": un espacio a cada lado
+    s.rect(vx, y-16, (len(valor)+2)*CH, 22, stroke=P['achiote'])
+    s.text(vx+CH, y, valor, P['achiote'])
+    return vx + (len(valor)+2)*CH
+
+# barra: bloques de la derecha (etiqueta, ancho total en caracteres), separación y borde
+BLOQUES = [('radio', 14), ('wifi', 10), ('luz', 8), ('bat', 12)]  # "radio C6 CH34x", "wifi wlan0", "luz 100%", "bat descarga"
+SEP, EDGE = 16, 12
+BARRA_D = EDGE + len(BLOQUES)*SEP + sum(a for _, a in BLOQUES)*CH  # todo lo que queda a la derecha de la hora
+BARRA_W = 1280 - 2*BARRA_D
+assert BARRA_W >= len('21:40 · abriendo radar…')*CH  # el aviso «abriendo…» cabe sin correr la hora
 
 def barra(s, escritorios, foco):
     s.rect(0, 0, 1280, 30, P['fondo2'])
     x = 0
     for e in escritorios:
         if e == foco:
-            s.rect(x, 0, 36, 30, P['cobre']); s.text(x+18, 21, e, P['fondo'], 500, 'middle')
+            s.rect(x, 0, 36, 30, P['cobre']); s.text(x+18, 21, e, P['fondo'], 400, 'middle')
         else:
             s.text(x+18, 21, e, P['texto2'], 400, 'middle')
         x += 36
-    # centro: bloque de hora de 188 px centrado en x=640 (ver §5.1)
+    # centro: bloque de hora de BARRA_W px que termina en 1280 − BARRA_D (ver §5.1)
+    assert abs((1280 - BARRA_D - BARRA_W/2) - 640) < 0.01
     s.text(640, 21, 'mié 09 dic 21:40', P['texto'], 400, 'middle')
-    # derecha, de izquierda a derecha; anchos fijos en caracteres
-    x = 734 + 16
-    s.text(x, 21, 'radio', P['texto2']); s.text(x+6*CH, 21, 'C6', P['crisocola']); x += 15*CH + 16
-    s.text(x, 21, 'wifi', P['texto2']); s.text(x+5*CH, 21, 'no', P['texto']); x += 12*CH + 16
-    s.text(x, 21, 'luz', P['texto2']); s.text(x+4*CH, 21, '60%', P['texto']); x += 9*CH + 16
-    casillero(s, x, 21, 'bat')
+    # derecha: pares etiqueta+valor con el ancho fijo de BLOQUES
+    x = 1280 - BARRA_D + SEP
+    for (et, ancho), val, col in zip(BLOQUES, ['C6', 'no', '60%', None], [P['crisocola'], P['texto'], P['texto'], None]):
+        if val is None:  # valor desconocido: etiqueta alineada a la derecha y marco pegado a " ? "
+            casillero(s, x + (ancho - len(et) - 4)*CH, 21, et)
+        else:
+            s.text(x, 21, et, P['texto2']); s.text(x + (len(et)+1)*CH, 21, val, col)
+        x += ancho*CH + SEP
+    assert abs(x - SEP - (1280 - EDGE)) < 0.01
 
 def senal(s, x, y, rssi, elegido=False):
     """Regla de señal: pista de 48 px de −100 a −30 dBm con marcas cada 10 dBm."""
@@ -411,7 +421,7 @@ def escritorio():
         [('[  21.006] ', A[8]), ('error -71', A[1])],
     ])
     # lanzador (fuzzel): anclado arriba, 40 caracteres de ancho
-    fw = 40*CH + 2*16; fx = 640 - fw/2; fy = 38; fh = 12 + 3*28 + 12 + 28
+    fw = 40*CH + 2*16; fx = 640 - fw/2; fy = 38; fh = 12 + 28 + 8 + 8*28 + 12  # prompt y 8 filas (lines=8)
     s.rect(fx+1, fy+1, fw-2, fh-2, P['fondo2'], P['cobre'], 2)
     s.text(fx+16, fy+12+18, '/ ', P['cobre']); s.text(fx+16+2*CH, fy+12+18, 'ra', P['texto'])
     s.rect(fx+16+4*CH, fy+12+3, 2, 20, P['texto'])
@@ -436,7 +446,8 @@ open(os.path.join(img, 'radar-maqueta.svg'), 'w').write(radar())
 open(os.path.join(img, 'escritorio-maqueta.svg'), 'w').write(escritorio())
 
 md = open(PLANTILLA).read()
-rell = {'PALETA': tabla_paleta(), 'CONTRASTE': tabla_contraste()}
+rell = {'PALETA': tabla_paleta(), 'CONTRASTE': tabla_contraste(),
+        'BARRA_D': f'{BARRA_D:.0f}', 'BARRA_W': f'{BARRA_W:.0f}', 'BARRA_HUECO': f'{SEP + (BARRA_W - 3*CH)/2:.0f}'}
 for tema in T:
     for k, f in [('SWAY', bloque_sway), ('FOOT', bloque_foot), ('FUZZEL', bloque_fuzzel), ('MAKO', bloque_mako)]:
         rell[f'{k}_{tema.upper()}'] = f(tema)

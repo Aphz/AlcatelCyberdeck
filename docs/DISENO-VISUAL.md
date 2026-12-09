@@ -19,7 +19,7 @@ La letra es **Fira Mono**. Fira se dibujó para Firefox OS, un sistema para tel�
 |---|---|---|
 | Cheip OS | Tarjetas muy redondeadas (radios de 18 a 28 px en su código), negro y blanco puros, efecto vidrio, roles de color tipo Material | Todo recto, opaco y cálido; letra monoespaciada; sin tarjetas |
 | sway e i3 por defecto | Azul `#285577` para el foco, barras de título con texto, barra negra con letra blanca | Sin barras de título, borde de foco cobre, barra café con etiquetas en minúscula |
-| «Hacker» verde sobre negro | Verde fósforo, letra que cae, negro puro | No hay verde en la interfaz; el fondo es tinta de nogal, no negro |
+| «Hacker» verde sobre negro | Verde fósforo, letra que cae, negro puro | Sin verde fósforo: el único verde azulado es la crisocola, que solo marca «conectada», y el verde de la terminal (ANSI 2) es un verde hoja apagado. El fondo es tinta de nogal, no negro |
 | Cyberpunk de neón | Morado y cian que brillan, degradados, resplandor | Sin brillo, sin degradados ni transparencias; pigmentos mate |
 
 La temperatura (café oscuro, crema, ocre) recuerda de lejos a Gruvbox, un tema común en sway. Lo que diferencia al deck no es el color sino las formas de §4: la placa, el lomo, la regla, el casillero y la tecla.
@@ -135,7 +135,7 @@ Hay **un solo tamaño en toda la interfaz: 16 px**. La jerarquía se marca con e
 | Dónde | Letra | px (lógicos, escala 1) | pt en la config |
 |---|---|---|---|
 | Terminal (foot) | Fira Mono Regular | 16 | 12 |
-| Barra (swaybar) | Fira Mono Regular; escritorio actual en Medium | 16 | 12 |
+| Barra (swaybar) | Fira Mono Regular (swaybar no cambia el peso, solo los colores) | 16 | 12 |
 | Lanzador (fuzzel) | Fira Mono Regular | 16 | 12 |
 | Avisos (mako) | Fira Mono; el resumen en Bold | 16 | 12 |
 | Radar (Slint) | Fira Mono; encabezados y estados en Medium | 16 | (Slint usa px: `font-size: 16px`) |
@@ -175,7 +175,7 @@ Va **arriba**, con 30 px de alto y fondo `fondo-2`. Arriba porque el borde de ab
 
 | Zona | Qué muestra | Cómo se ve |
 |---|---|---|
-| Izquierda | Escritorios (`1`…`5`, solo los que tienen ventanas) y el modo de atajos si hay uno activo | Escritorio actual: placa cobre con el número en Medium. Los demás: número en `texto-2`. Urgente: placa cochinilla. Modo: placa achiote |
+| Izquierda | Escritorios (`1`…`5`, solo los que tienen ventanas) y el modo de atajos si hay uno activo | Escritorio actual: placa cobre con el número en Regular. Los demás: número en `texto-2`. Urgente: placa cochinilla. Modo: placa achiote |
 | Centro | Fecha y hora: `mié 09 dic 21:40`. Mientras abre algo pesado (principio 5), `21:40 · abriendo radar…` | `texto`. Si el año es anterior a 2026, la hora es un casillero `?` |
 | Derecha | `radio`, `wifi`, `luz` y `bat`, en ese orden | Etiqueta en minúscula en `texto-2` y valor en `texto`. Radio conectada: el valor (`C6`, `CP210x`, `CH34x`) en crisocola. Sin radio: `radio 0` |
 
@@ -185,16 +185,26 @@ Va **arriba**, con 30 px de alto y fondo `fondo-2`. Arriba porque el borde de ab
 
 swaybar no tiene una zona central: pone los escritorios a la izquierda y todo el estado a la derecha. Para que la hora quede al centro, `deck-status` usa el **protocolo JSON de swaybar** (i3bar) con anchos fijos:
 
-- Cada bloque de la derecha tiene `min_width` fijo, dado como texto (`"radio C6 CH34x"`, `"wifi wlan0"`, `"luz 100%"`, `"bat descarga"`). Así la barra no salta cuando cambia un valor.
-- El bloque de la hora va primero, con `"align": "center"` y un `min_width` de `1280 − 2 × D` px, donde D es el ancho de todo lo que queda a su derecha. Con Fira Mono a 16 px, D ≈ 546 px y el ancho de la hora queda en ≈ 188 px. Si cambia la letra o los bloques, se recalcula en la fase 2.
-- Los bloques llevan `"separator": false` y `"separator_block_width": 16`, para separarlos con aire y no con rayas.
+- **Cada indicador son dos bloques:** la etiqueta (`"bat "`, con espacio al final, en `texto-2`) y el valor. La etiqueta lleva `"separator_block_width": 0` para quedar pegada al valor; el valor lleva `"separator_block_width": 16`. Todos llevan `"separator": false`: se separan con aire, no con rayas.
+- **Ancho fijo por indicador**, para que la barra no salte cuando cambia un valor: 14, 10, 8 y 12 caracteres (`radio C6 CH34x`, `wifi wlan0`, `luz 100%`, `bat descarga`).
+  - Con valor conocido, la etiqueta lleva `min_width` igual a su texto y el valor lleva `min_width` con el valor más largo (`"C6 CH34x"`, `"wlan0"`, `"100%"`, `"descarga"`), alineado a la izquierda.
+  - Con `?`, el valor es `" ? "` con el marco y **sin** `min_width`, para que el marco abrace al `?`. Lo que sobra pasa a la etiqueta: `min_width` del ancho total menos los 3 caracteres del valor (para `bat`, 12 − 3 = 9 caracteres) y `"align": "right"`, así la etiqueta queda pegada al marco.
+- **La hora va primero**, con `"align": "center"` y `min_width` = `1280 − 2 × D` px. D es todo lo que queda a la derecha del bloque de la hora: `status_edge_padding` (12), cuatro `separator_block_width` de 16 (después de la hora, de `radio`, de `wifi` y de `luz`; el último bloque no lleva) y los 44 caracteres de los indicadores, a 9,6 px cada uno con Fira Mono a 16 px. Da D = 498 px y un `min_width` de **283 px** para la hora. Si cambia la letra o los bloques, se recalcula.
+- **«abriendo…»** va en el mismo bloque de la hora: `21:40 · abriendo radar…` mide unos 221 px y cabe en los 283 px, así que la hora no se corre. Un nombre que no quepa se corta con `…` en 29 caracteres.
+- **Si la hora es `?`**, el bloque es `" ? "` con el marco y sin `min_width`, y su `separator_block_width` sube a 143 px (16 + la mitad de lo que no ocupa), para que el `?` quede al centro.
 
-Un bloque con valor desconocido se ve así:
+Un indicador con valor desconocido se ve así (`deck-status` lo copia tal cual):
 
 ```json
-{"name":"bat","markup":"pango","full_text":"<span foreground=\"#B4A68F\">bat</span> ?",
- "color":"#E6B547","border":"#E6B547","border_top":1,"border_bottom":1,"border_left":1,"border_right":1,
- "min_width":"bat descarga","separator":false,"separator_block_width":16}
+{"name":"bat","instance":"etiqueta","full_text":"bat ","color":"#B4A68F","min_width":"bat 00000","align":"right","separator":false,"separator_block_width":0},
+{"name":"bat","instance":"valor","full_text":" ? ","color":"#E6B547","border":"#E6B547","border_top":1,"border_bottom":1,"border_left":1,"border_right":1,"separator":false,"separator_block_width":16}
+```
+
+Y uno con valor conocido:
+
+```json
+{"name":"radio","instance":"etiqueta","full_text":"radio ","color":"#B4A68F","min_width":"radio ","separator":false,"separator_block_width":0},
+{"name":"radio","instance":"valor","full_text":"C6","color":"#63C7B2","min_width":"C6 CH34x","align":"left","separator":false,"separator_block_width":16}
 ```
 
 Los colores van en el tema noche; en sol se usan los de la columna «Sol». Si `deck-status` escribe texto plano en vez de JSON, la barra igual funciona, pero todo sale en `texto`, sin marcos y con la hora a la derecha.
@@ -290,7 +300,6 @@ client.focused_inactive #2F271F #2F271F #EDE4D3 #2F271F #7A6856
 client.unfocused        #221C16 #221C16 #B4A68F #221C16 #7A6856
 client.urgent           #F2737F #F2737F #17130F #F2737F #F2737F
 client.placeholder      #17130F #17130F #EDE4D3 #17130F #17130F
-client.background       #17130F
 
 bar {
     position top
@@ -328,7 +337,6 @@ client.focused_inactive #DACDB4 #DACDB4 #18130E #DACDB4 #887760
 client.unfocused        #E8DFCC #E8DFCC #4D4134 #E8DFCC #887760
 client.urgent           #A1213A #A1213A #F4EDDE #A1213A #A1213A
 client.placeholder      #F4EDDE #F4EDDE #18130E #F4EDDE #F4EDDE
-client.background       #F4EDDE
 
 bar {
     position top

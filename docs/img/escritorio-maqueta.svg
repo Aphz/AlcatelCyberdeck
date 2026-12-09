@@ -4,18 +4,18 @@
 <rect width="1280" height="800" fill="#17130F"/>
 <rect x="0" y="0" width="1280" height="30" fill="#221C16"/>
 <rect x="0" y="0" width="36" height="30" fill="#DB8C52"/>
-<text x="18" y="21" fill="#17130F" text-anchor="middle" font-weight="500" font-size="16">1</text>
+<text x="18" y="21" fill="#17130F" text-anchor="middle" font-size="16">1</text>
 <text x="54" y="21" fill="#B4A68F" text-anchor="middle" font-size="16">2</text>
 <text x="640" y="21" fill="#EDE4D3" text-anchor="middle" font-size="16">mié 09 dic 21:40</text>
-<text x="750" y="21" fill="#B4A68F" font-size="16">radio</text>
-<text x="807.6" y="21" fill="#63C7B2" font-size="16">C6</text>
-<text x="910.0" y="21" fill="#B4A68F" font-size="16">wifi</text>
-<text x="958.0" y="21" fill="#EDE4D3" font-size="16">no</text>
-<text x="1041.2" y="21" fill="#B4A68F" font-size="16">luz</text>
-<text x="1079.6000000000001" y="21" fill="#EDE4D3" font-size="16">60%</text>
-<text x="1143.6000000000001" y="21" fill="#B4A68F" font-size="16">bat</text>
-<rect x="1177.0000000000002" y="5" width="19.6" height="22" fill="none" stroke="#E6B547" stroke-width="1"/>
-<text x="1182.0000000000002" y="21" fill="#E6B547" font-size="16">?</text>
+<text x="797.6" y="21" fill="#B4A68F" font-size="16">radio</text>
+<text x="855.2" y="21" fill="#63C7B2" font-size="16">C6</text>
+<text x="948.0" y="21" fill="#B4A68F" font-size="16">wifi</text>
+<text x="996.0" y="21" fill="#EDE4D3" font-size="16">no</text>
+<text x="1060.0" y="21" fill="#B4A68F" font-size="16">luz</text>
+<text x="1098.4" y="21" fill="#EDE4D3" font-size="16">60%</text>
+<text x="1200.8" y="21" fill="#B4A68F" font-size="16">bat</text>
+<rect x="1239.2" y="5" width="28.799999999999997" height="22" fill="none" stroke="#E6B547" stroke-width="1"/>
+<text x="1248.8" y="21" fill="#E6B547" font-size="16">?</text>
 <rect x="5.5" y="35.5" width="631" height="759" fill="#17130F" stroke="#DB8C52" stroke-width="3"/>
 <rect x="643.5" y="35.5" width="631" height="759" fill="#17130F" stroke="#7A6856" stroke-width="3"/>
 <text x="15" y="62" fill="#63C7B2" font-size="16">user@deck</text>
@@ -87,7 +87,7 @@
 <text x="758.6" y="162" fill="#EDE4D3" font-size="16">ttyACM0: usb_serial_generic_read</text>
 <text x="653" y="182" fill="#A0927D" font-size="16">[  21.006] </text>
 <text x="758.6" y="182" fill="#F2737F" font-size="16">error -71</text>
-<rect x="433.0" y="39" width="414.0" height="134" fill="#221C16" stroke="#DB8C52" stroke-width="2"/>
+<rect x="433.0" y="39" width="414.0" height="282" fill="#221C16" stroke="#DB8C52" stroke-width="2"/>
 <text x="448.0" y="68" fill="#DB8C52" font-size="16">/ </text>
 <text x="467.2" y="68" fill="#EDE4D3" font-size="16">ra</text>
 <rect x="486.4" y="53" width="2" height="20" fill="#EDE4D3"/>
