@@ -34,7 +34,8 @@ probar() {
 
 probar una-radio '2026 12 09 3 21:40'   # batería, brillo 0, wlan0, 1 radio
 probar sin-bateria '1970 01 01 4 00:00' # sin batería, brillo máximo, sin wifi, 0 radios, hora ?
-probar dos-radios '2026 01 05 1 08:09'  # carga, sin luz de fondo, 2 radios (y un FTDI que no cuenta)
+probar dos-radios '2026 01 05 1 08:09'  # carga, sin luz de fondo, 2 radios (y un FTDI que no cuenta),
+                                        # wifi wlx… (eth0 no tiene wireless/ y no cuenta)
 
 # Modo bucle: cabecera del protocolo y primera línea con coma delante
 # (tarda ~2 s: head cierra el tubo y deck-status sale en la siguiente escritura)

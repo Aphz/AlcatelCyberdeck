@@ -11,7 +11,8 @@ OnFailure=deck-respaldo@tty2.service
 
 [Service]
 ExecStart=greetd --config /etc/greetd/deck.toml
-Restart=on-failure
+# always y no on-failure: el respaldo no depende del código con que salga greetd
+Restart=always
 # Guarda la marca de greetd (ver /etc/greetd/deck.toml); se vacía en cada reinicio
 RuntimeDirectory=deck-sesion
 # R4: proteger la sesión ante falta de memoria (lo heredan sway y sus apps)

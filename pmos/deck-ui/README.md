@@ -44,19 +44,23 @@ Hay que confirmar en la tablet que el sentido de los dos giros calza.
 ## Arranque y respaldo
 
 1. `deck-sesion.service` lanza greetd. greetd entra solo como `user` y corre `deck-sway`.
-2. Si sway termina, greetd pasa a `default_session`, que es `false` y sale de inmediato. greetd se cierra con error.
-3. systemd reinicia la unidad (`Restart=on-failure`). Su `RuntimeDirectory` se vacía, así que greetd vuelve a correr `initial_session`.
+2. Si sway termina, greetd pasa a `default_session`, que es `false` y sale de inmediato, y greetd se cierra.
+3. systemd reinicia la unidad (`Restart=always`, para no depender del código con que salga greetd). Su `RuntimeDirectory` se vacía, así que greetd vuelve a correr `initial_session`.
 4. Si hay 3 arranques en 60 s, systemd deja de reiniciar y `OnFailure=` lanza `deck-respaldo@tty2.service`, que abre un getty en tty2 y cambia a esa consola con `chvt 2`.
 
 Todo esto está **sin probar**. Se comprueba en la fase 3 con `kill -9` de sway varias veces seguidas. Hay que mirar en `journalctl -u deck-sesion`:
 
-- que greetd sale con error cuando termina `default_session`;
+- que greetd se cierra cuando termina `default_session`;
 - que greetd acepta la clave `runfile`;
 - que con 3 arranques en 60 s la unidad queda en `failed` y se lanza el respaldo.
 
 Como el arranque inicial también cuenta, el deck pasa a tty2 a la **tercera** caída seguida, no a la cuarta.
 
 La unidad se habilita con el preset (`systemctl preset deck-sesion.service`, o `preset-all` al armar el rootfs).
+
+## Apagar y reiniciar como `user`
+
+`deck-energia` corre `systemctl poweroff` y `systemctl reboot` sin root. logind se los permite a una sesión local y activa, que es la que abre greetd, por la política que trae systemd (`org.freedesktop.login1.policy`, con `allow_active=yes`). Para eso hace falta polkit, que está en `depends`; no hace falta ninguna regla propia. Se comprueba en la fase 5 con el menú de energía.
 
 ## Prueba
 

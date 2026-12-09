@@ -60,9 +60,13 @@ radios() {
 	echo "${r# }"
 }
 
+# Wi-Fi: toda interfaz con directorio wireless/, también las de nombre wlx…
 wifi() {
-	for f in "$SYS"/class/net/wlan*; do
-		[ -e "$f" ] && { echo "${f##*/}"; return; }
+	for f in "$SYS"/class/net/*/wireless; do
+		[ -d "$f" ] || continue
+		f=${f%/wireless}
+		echo "${f##*/}"
+		return
 	done
 	echo no
 }
