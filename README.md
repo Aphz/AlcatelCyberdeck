@@ -2,7 +2,7 @@
 
 Un cyberdeck latino en un alcatel de descarte.
 
-El objetivo es convertir una tablet Alcatel OneTouch Pixi 3 (10) 8080 (MediaTek MT8127, 1 GB de RAM), de descarte, en un cyberdeck: Linux mainline con postmarketOS, montada en una carcasa de concha con teclado físico y manejada con el teclado. Una ESP32-C6 haría de radio auxiliar por USB, escaneando redes Wi-Fi y dispositivos BLE, y una app propia, Radar, los mostraría en vivo.
+El objetivo es convertir una tablet Alcatel OneTouch Pixi 3 (10) 8080 (MediaTek MT8127, 1 GB de RAM), de descarte, en un cyberdeck: Linux mainline con postmarketOS, montada en una carcasa de concha con teclado físico y manejada con el teclado. Una ESP32-C6 haría de radio auxiliar (por BLE en el deck final, por USB en desarrollo), escaneando redes Wi-Fi y dispositivos BLE, y una app propia, Radar, los mostraría en vivo.
 
 Hoy el kernel propio arranca en la tablet desde `recovery`, con Android intacto en `boot`, y la pantalla (con una variante experimental del device tree) y el táctil funcionan en una unidad. Del resto hay documentos, un protocolo con su validador, un diseño visual, un firmware que compila y un paquete de sesión escrito; nada de eso se ha probado en la tablet. Radar todavía no está escrito y la pila gráfica no ha corrido en ninguna parte (ver Estado).
 
@@ -16,7 +16,7 @@ Lo que no necesita la tablet ni descargas está hecho. Lo demás espera una micr
 |---|---|
 | Documentos: spec, protocolo, plan | Listos ([`docs/`](docs/)) |
 | Protocolo y validador | Listos, con pruebas y datos de prueba ([`tools/`](tools/), [`fixtures/`](fixtures/)) |
-| Firmware `deck-radio` | Compila. Solo su biblioteca de protocolo (`lib/protocolo`) tiene pruebas, y corren en el PC. **El código de Wi-Fi, BLE y USB no se ha probado en la placa** |
+| Firmware `deck-radio` | Compila. Solo sus bibliotecas portables (`lib/protocolo` y `lib/transporte`, esta última con la fragmentación del BLE) tienen pruebas, y corren en el PC. **El código de Wi-Fi, BLE (escaneo y servidor GATT) y USB no se ha probado en la placa** |
 | Diseño visual | Listo: paleta, tipografía, formas y maquetas ([`docs/DISENO-VISUAL.md`](docs/DISENO-VISUAL.md)) |
 | Paquete `deck-ui` | Escrito. Solo `deck-status` y `deck-check` se han corrido, en el Mac y contra un sysfs falso. La config de sway, greetd, las unidades systemd y el `APKBUILD` no se han ejecutado en ninguna parte |
 | Kernel y device tree | En el repo hermano [`Aphz/linux-a-alcatel`](https://github.com/Aphz/linux-a-alcatel). La rama `usb-doble-rol` (aún no publicada) agrega USB host (doble rol) y uinput: está compilada y **sin probar en la tablet** |
