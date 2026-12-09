@@ -23,7 +23,7 @@ constexpr uint16_t CONN_MIN = 24;       // 30 ms (unidades de 1,25 ms)
 constexpr uint16_t CONN_MAX = 40;       // 50 ms
 constexpr uint16_t CONN_LATENCIA = 0;   // sin saltarse eventos: las órdenes responden rápido
 constexpr uint16_t CONN_TIMEOUT = 600;  // 6 s (unidades de 10 ms): más que un barrido Wi-Fi entero
-constexpr uint32_t PEDIR_PARAMS_TRAS_MS = 1000;  // desde la suscripción, cuando el central ya descubrió todo
+constexpr uint32_t PEDIR_PARAMS_TRAS_MS = 1500;  // desde que conecta: ya sin la prisa del primer intercambio
 constexpr uint32_t REVISAR_ANUNCIO_MS = 500;
 // Ritmo de salida: a lo más FRAGS_POR_PASO notificaciones cada PASO_MS (cerca de
 // un intervalo de conexión), para no llenar los buffers del host con lo que la
@@ -43,7 +43,7 @@ volatile uint16_t conn = SIN_CONEXION;
 volatile bool suscrito = false;  // se suscribió ya cifrado
 volatile bool seguro = false;    // pairing completo y vinculado
 volatile bool limpiar_pendiente = false;
-volatile uint32_t t_suscrito = 0;
+volatile uint32_t t_conexion = 0;
 
 // Solo de loop().
 transporte::ColaLineas cola;
@@ -66,7 +66,7 @@ class AlServidor : public BLEServerCallbacks {
     }
     suscrito = false;
     seguro = false;
-    t_suscrito = 0;
+    t_conexion = millis();
     limpiar_pendiente = true;
     conn = d->conn_handle;
     Trozo marca = {};
@@ -97,10 +97,8 @@ class AlCaracteristicas : public BLECharacteristicCallbacks {
   }
   void onSubscribe(BLECharacteristic *, ble_gap_conn_desc *d, uint16_t valor) override {
     if (d->conn_handle != conn) return;
-    bool si = valor != 0 && d->sec_state.encrypted;
-    if (si) t_suscrito = millis();
-    else limpiar_pendiente = true;
-    suscrito = si;
+    if (valor == 0) limpiar_pendiente = true;
+    suscrito = valor != 0;  // activo() exige además `seguro`: a un enlace sin cifrar nunca sale nada
   }
 } al_car;
 
@@ -174,12 +172,15 @@ void bombear() {
     if (c == SIN_CONEXION && !anunciando) BLEDevice::startAdvertising();
     if (c != SIN_CONEXION && anunciando) BLEDevice::stopAdvertising();
   }
-  if (!activo()) return;
+  if (c == SIN_CONEXION) return;
 
-  if (!params_pedidos && ahora - t_suscrito >= PEDIR_PARAMS_TRAS_MS) {
+  // Se piden sin esperar al emparejamiento ni a la suscripción: los barridos
+  // Wi-Fi siguen corriendo y hasta que el central acepte rige el timeout suyo.
+  if (!params_pedidos && ahora - t_conexion >= PEDIR_PARAMS_TRAS_MS) {
     params_pedidos = true;
     servidor->requestConnParams(c, CONN_MIN, CONN_MAX, CONN_LATENCIA, CONN_TIMEOUT);
   }
+  if (!activo()) return;
 
   if ((int32_t)(ahora - proximo_envio) < 0) return;
   proximo_envio = ahora + PASO_MS;
