@@ -4,30 +4,30 @@ Un cyberdeck latino en un alcatel de descarte.
 
 El objetivo es convertir una tablet Alcatel OneTouch Pixi 3 (10) 8080 (MediaTek MT8127, 1 GB de RAM), de descarte, en un cyberdeck: Linux mainline con postmarketOS, montada en una carcasa de concha con teclado físico y manejada con el teclado. Una ESP32-C6 haría de radio auxiliar por USB, escaneando redes Wi-Fi y dispositivos BLE, y una app propia, Radar, los mostraría en vivo.
 
-Hoy el kernel propio arranca en la tablet desde `recovery`, con Android intacto en `boot`, y la pantalla (con una variante experimental del device tree) y el táctil funcionan en una unidad. Lo demás está escrito y probado fuera de la tablet (ver Estado).
+Hoy el kernel propio arranca en la tablet desde `recovery`, con Android intacto en `boot`, y la pantalla (con una variante experimental del device tree) y el táctil funcionan en una unidad. Del resto hay documentos, un protocolo con su validador, un diseño visual, un firmware que compila y un paquete de sesión escrito; nada de eso se ha probado en la tablet. Radar todavía no está escrito y la pila gráfica no ha corrido en ninguna parte (ver Estado).
 
 El plan completo, con decisiones, fases y riesgos, está en la spec: [`docs/ENTORNO-GRAFICO.md`](docs/ENTORNO-GRAFICO.md).
 
 ## Estado
 
-Lo que se puede hacer sin la tablet está hecho. Lo demás espera una microSD y el OK del dueño para unas descargas.
+Lo que no necesita la tablet ni descargas está hecho. Lo demás espera una microSD y la aprobación del dueño para unas descargas.
 
 | Pieza | Estado |
 |---|---|
 | Documentos: spec, protocolo, plan | Listos ([`docs/`](docs/)) |
 | Protocolo y validador | Listos, con pruebas y datos de prueba ([`tools/`](tools/), [`fixtures/`](fixtures/)) |
-| Firmware `deck-radio` | Compila y pasa las pruebas nativas. **No se ha probado en la placa** |
+| Firmware `deck-radio` | Compila. Solo su biblioteca de protocolo (`lib/protocolo`) tiene pruebas, y corren en el PC. **El código de Wi-Fi, BLE y USB no se ha probado en la placa** |
 | Diseño visual | Listo: paleta, tipografía, formas y maquetas ([`docs/DISENO-VISUAL.md`](docs/DISENO-VISUAL.md)) |
-| Paquete `deck-ui` | Escrito y probado en el Mac. **No se ha probado en la tablet** |
+| Paquete `deck-ui` | Escrito. Solo `deck-status` y `deck-check` se han corrido, en el Mac y contra un sysfs falso. La config de sway, greetd, las unidades systemd y el `APKBUILD` no se han ejecutado en ninguna parte |
 | Kernel y device tree | En el repo hermano [`Aphz/linux-a-alcatel`](https://github.com/Aphz/linux-a-alcatel). La rama `usb-doble-rol` (aún no publicada) agrega USB host (doble rol) y uinput: está compilada y **sin probar en la tablet** |
-| Pila gráfica (Mesa con lima, sway, greetd) | **No ha corrido en la tablet** |
-| Radar (Slint) | Pendiente |
+| Pila gráfica (Mesa con lima, sway, greetd) | **No ha corrido en ninguna parte** |
+| Radar (Slint) | Pendiente: todavía no está escrito |
 
 ## Qué falta y por qué
 
-- **microSD.** No hay rootfs porque no hay tarjeta (hace falta una de 32 GB o más, clase A1). Sin ella no se puede empezar la fase 0: grabar el rootfs y la imagen, probar el arranque con Vol+ y Power, y probar el USB host con el hub. Hasta entonces, nada del entorno gráfico se prueba en la tablet.
-- **Instalar los paquetes gráficos.** Pendiente, y necesita el rootfs. Bajar software exige avisar antes el nombre, la fuente y el tamaño, y esperar el «sí» del dueño (spec §6).
-- **Radar.** Es una app en Rust con Slint. El Mac trae un Rust de 2020, así que hay que actualizarlo y bajar los crates de Slint. Las dos cosas esperan el OK del dueño. El protocolo, el validador y los datos de prueba ya dejan lista la parte de datos.
+- **microSD.** En la VM del Mac hay un rootfs armado, pero no hay uno en la tablet: falta la tarjeta donde ponerlo (una de 32 GB o más, clase A1). Sin ella no se puede empezar la fase 0: grabar el rootfs y la imagen, probar el arranque con Vol+ y Power, y probar el USB host con el hub. Hasta entonces, nada del entorno gráfico se prueba en la tablet.
+- **Instalar los paquetes gráficos en ese rootfs.** Pendiente. Bajar software requiere aprobación del dueño: antes se informan el nombre, la fuente y el tamaño (spec §6).
+- **Radar.** Es una app en Rust con Slint. El Mac trae un Rust de 2020, así que hay que actualizarlo y bajar los crates de Slint. Las dos cosas requieren aprobación del dueño. El protocolo, el validador y los datos de prueba ya dejan lista la parte de datos.
 
 Las fases 0 a 6 están en la spec, §6.
 
@@ -58,14 +58,14 @@ pio test -e native    # pruebas de lib/protocolo en el PC
 pio run -e c6         # compila el firmware para la ESP32-C6
 ```
 
-La primera vez, PlatformIO necesita red para bajar la plataforma, el core Arduino y Unity (detalles en el [README del firmware](firmware/deck-radio/README.md)). `gen_diseno.py` imprime `FALLAS: 0` si todos los contrastes cumplen, y si la paleta no cambió deja `docs/` igual que estaba.
+`pio` es PlatformIO, que tiene que estar instalado; si el comando no está en el `PATH`, se usa su ruta completa (con la instalación por defecto, `~/.platformio/penv/bin/pio`). La primera vez necesita red para bajar la plataforma, el core Arduino y Unity (detalles en el [README del firmware](firmware/deck-radio/README.md)). `gen_diseno.py` imprime `FALLAS: 0` si todos los contrastes cumplen, y si la paleta no cambió deja `docs/` igual que estaba.
 
 ## Seguridad
 
 - El firmware **solo escanea**. No transmite tramas de ataque. El deck es para auditar redes propias.
-- **Flashear lo hace el dueño del equipo**, con su OK en cada acción. Antes de flashear la ESP32-C6 por primera vez, el dueño respalda su firmware de fábrica con `esptool read_flash` (el comando está en el [README del firmware](firmware/deck-radio/README.md)).
-- Este repo es público: no lleva números de serie, rutas personales ni datos de personas.
+- **Flashear lo hace el dueño del equipo**, con su aprobación en cada acción. Antes de flashear la ESP32-C6 por primera vez, el dueño respalda su firmware de fábrica con `esptool read_flash` (el comando está en el [README del firmware](firmware/deck-radio/README.md)).
+- Este repo es público. Sus archivos no contienen datos personales: ni números de serie, ni rutas de un equipo propio, ni correos. El único identificador es el nombre de usuario público de GitHub, en la licencia y en los enlaces.
 
 ## Licencia
 
-MIT, en [`LICENSE`](LICENSE). Del proyecto Cheip OS (GPL-3) solo se toman ideas de arquitectura: no se copia su código.
+MIT, en [`LICENSE`](LICENSE). Cheip OS, un proyecto de terceros con licencia GPL-3, sirve solo de referencia de arquitectura: no se copia su código.
