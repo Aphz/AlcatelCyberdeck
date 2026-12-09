@@ -283,6 +283,17 @@ void test_limitador_lleno_olvida_la_mas_vieja() {
   TEST_ASSERT_FALSE(lim.permitir("00:00:00:00:00:01", 1100));
 }
 
+void test_limitador_no_gasta_si_la_linea_no_sale() {
+  LimitadorMac lim;
+  const char *m = "c0:ff:ee:00:11:22";
+  TEST_ASSERT_TRUE(lim.listo(m, 1000));
+  // emitir() botó la línea: no se anota, así que el aviso siguiente puede salir.
+  TEST_ASSERT_TRUE(lim.listo(m, 1010));
+  lim.anotar(m, 1010);
+  TEST_ASSERT_FALSE(lim.listo(m, 1500));
+  TEST_ASSERT_TRUE(lim.listo(m, 2010));
+}
+
 int main() {
   const char *ruta = getenv("DECK_RADIO_MUESTRAS");
   if (ruta) muestras = fopen(ruta, "wb");
@@ -308,6 +319,7 @@ int main() {
   RUN_TEST(test_lector_lineas);
   RUN_TEST(test_limitador_una_por_segundo);
   RUN_TEST(test_limitador_lleno_olvida_la_mas_vieja);
+  RUN_TEST(test_limitador_no_gasta_si_la_linea_no_sale);
   int r = UNITY_END();
   if (muestras) fclose(muestras);
   return r;

@@ -454,28 +454,30 @@ LectorLineas::Evento LectorLineas::agregar(char c) {
   return nada;
 }
 
-bool LimitadorMac::permitir(const char *mac, uint32_t ahora_ms) {
+LimitadorMac::Entrada *LimitadorMac::lugar(const char *mac, uint32_t ahora_ms) {
   Entrada *destino = nullptr;
+  for (Entrada &e : tabla_)
+    if (e.usada && strncasecmp(e.mac, mac, 17) == 0) return ahora_ms - e.ultimo < 1000 ? nullptr : &e;
   for (Entrada &e : tabla_) {
-    if (e.usada && strncasecmp(e.mac, mac, 17) == 0) {
-      if (ahora_ms - e.ultimo < 1000) return false;
-      e.ultimo = ahora_ms;
-      return true;
-    }
-  }
-  for (Entrada &e : tabla_) {
-    if (!e.usada) {
-      destino = &e;
-      break;
-    }
+    if (!e.usada) return &e;
     if (!destino || ahora_ms - e.ultimo > ahora_ms - destino->ultimo) destino = &e;
   }
-  // Tabla llena: solo se olvida una MAC que ya cumplió su segundo; si no, se
-  // bota el aviso nuevo para no romper el límite de las que están.
-  if (destino->usada && ahora_ms - destino->ultimo < 1000) return false;
-  snprintf(destino->mac, sizeof destino->mac, "%s", mac);
-  destino->ultimo = ahora_ms;
-  destino->usada = true;
+  // Tabla llena: solo se olvida una MAC que ya cumplió su segundo; si no, la
+  // nueva espera, para no romper el límite de las que están.
+  return ahora_ms - destino->ultimo < 1000 ? nullptr : destino;
+}
+
+void LimitadorMac::anotar(const char *mac, uint32_t ahora_ms) {
+  Entrada *e = lugar(mac, ahora_ms);
+  if (!e) return;
+  snprintf(e->mac, sizeof e->mac, "%s", mac);
+  e->ultimo = ahora_ms;
+  e->usada = true;
+}
+
+bool LimitadorMac::permitir(const char *mac, uint32_t ahora_ms) {
+  if (!listo(mac, ahora_ms)) return false;
+  anotar(mac, ahora_ms);
   return true;
 }
 

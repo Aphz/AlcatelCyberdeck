@@ -74,7 +74,11 @@ class LectorLineas {
 class LimitadorMac {
  public:
   static constexpr size_t CAPACIDAD = 128;
-  bool permitir(const char *mac, uint32_t ahora_ms);
+  // listo() solo consulta; anotar() gasta el segundo de la MAC. Se separan
+  // para no gastarlo cuando la línea no alcanzó a salir por el puerto.
+  bool listo(const char *mac, uint32_t ahora_ms) { return lugar(mac, ahora_ms) != nullptr; }
+  void anotar(const char *mac, uint32_t ahora_ms);
+  bool permitir(const char *mac, uint32_t ahora_ms);  // listo() + anotar()
 
  private:
   struct Entrada {
@@ -83,6 +87,8 @@ class LimitadorMac {
     bool usada;
   };
   Entrada tabla_[CAPACIDAD] = {};
+  // Casilla que le toca a la MAC ahora, o nullptr si tiene que esperar.
+  Entrada *lugar(const char *mac, uint32_t ahora_ms);
 };
 
 }  // namespace proto

@@ -17,8 +17,11 @@ Detalles que vale la pena saber:
 - Un SSID que no es UTF-8 válido sale en `ssid_hex`, con `ssid` vacío.
 - Un nombre BLE que no es UTF-8 válido sale vacío, porque el protocolo no tiene campo hexadecimal para BLE.
 - Una línea que pasaría de 512 bytes no se emite. Un dato fuera del protocolo, como `rssi` 0 o un canal fuera de 1–14, tampoco.
-- Si el host no está leyendo, las líneas se botan enteras. Nunca se manda media línea.
-- `canal` afecta solo al Wi-Fi y vale desde el próximo barrido. `parar` corta el barrido BLE en curso y deja que el Wi-Fi en curso termine.
+- Si el host está conectado pero no lee y el buffer de salida (8 KB) se llena, la línea se bota al tiro, entera y sin esperar, para no trabar el bucle. El firmware cuenta esas líneas botadas (`descartadas` en `main.cpp`), pero el protocolo v1 no tiene un campo para informarlas. Nunca se manda media línea.
+- Una MAC BLE gasta su segundo solo si su línea de verdad salió. Si se botó, el aviso siguiente de esa MAC puede salir.
+- Un SSID con un byte 0 adentro se corta en ese byte: ESP-IDF entrega el SSID terminado en 0 y sin largo, así que no hay forma de saber qué venía después.
+- `canal` afecta solo al Wi-Fi y vale desde el próximo barrido. Si la radio rechaza el canal pedido (por ejemplo el 14, según el país configurado), avisa una sola vez con `error`/`interno` y **vuelve a canal 0**, o sea, a recorrer todos.
+- `parar` corta el barrido BLE en curso y deja que el Wi-Fi en curso termine.
 
 ## Estructura
 
@@ -33,7 +36,17 @@ pio run -e c6          # compila el firmware
 pio test -e native     # pruebas de lib/protocolo en el PC
 ```
 
-Con un clon recién hecho, PlatformIO necesita red una vez para bajar la plataforma `espressif32@8.0.0`, el core Arduino y Unity. Para compilar sin red con paquetes que ya estén en disco, crea un `local.ini` junto a `platformio.ini` (git lo ignora) con un `platform_packages` que apunte a ellos.
+Con un clon recién hecho, PlatformIO necesita red una vez para bajar la plataforma `espressif32@8.0.0`, el core Arduino y Unity.
+
+### Notas de compilación sin red (solo esta máquina)
+
+Sirven solo para compilar sin red con paquetes que ya estén en disco. Nada de esto va al repo:
+
+- `local.ini` (lo carga `extra_configs` e ignorado por git) agrega un `platform_packages` con `framework-arduinoespressif32-esp32c6-libs @ symlink://.local/esp32c6-libs`.
+- `.local/esp32c6-libs/` (ignorada) es un envoltorio: un `package.json` (versión 3.3.12) más enlaces simbólicos a las libs C6 del core 3.3.12 que ya estaban instaladas en otra carpeta de PlatformIO.
+- Unity se copió a mano a `.pio/libdeps/native/Unity` desde otro proyecto.
+- **Efecto global:** PlatformIO deja el archivo `~/.platformio/packages/framework-arduinoespressif32-esp32c6-libs.pio-link` apuntando a este envoltorio. Mientras exista, cualquier otro proyecto Arduino para C6 con `espressif32@8.0.0` en esta máquina usa el mismo envoltorio, y si se borra `.local/` el enlace queda roto.
+- **Para deshacerlo:** borra ese archivo `.pio-link` y después `local.ini` y `.local/`. La próxima compilación con red baja el paquete oficial.
 
 Para revisar las líneas con el validador del repo:
 

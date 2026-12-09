@@ -67,13 +67,17 @@ class AlVerBle : public BLEAdvertisedDeviceCallbacks {
 
 void al_terminar_ble(BLEScanResults) { ble_termino = true; }
 
+// Líneas botadas porque el host no leía a tiempo. Sin campo en el protocolo
+// v1: se ve con un depurador o se agrega a `estado` en una versión futura.
+uint32_t descartadas = 0;
+
 // Escribe la línea de `buf` entera o no la escribe. Si el host no lee, el
-// buffer se llena y se bota la línea en vez de trabar el bucle o cortarla.
+// buffer se llena y se bota la línea al tiro, sin esperar ni cortarla.
 bool emitir(size_t n) {
   if (n == 0) return false;
-  if (Serial) {  // conectado: espera un poco a que haya espacio
-    for (int i = 0; i < 10 && Serial.availableForWrite() < (int)n; i++) delay(1);
-    if (Serial.availableForWrite() < (int)n) return false;
+  if (Serial && Serial.availableForWrite() < (int)n) {
+    descartadas++;
+    return false;
   }
   // Sin host, el core bota lo más viejo del buffer y deja lo nuevo.
   Serial.write(reinterpret_cast<const uint8_t *>(buf), n);
@@ -154,6 +158,13 @@ void iniciar_fase() {
   bool ok;
   if (f == Fase::wifi) {
     ok = WiFi.scanNetworks(true, true, false, MS_POR_CANAL, canal) != WIFI_SCAN_FAILED;
+    if (!ok && canal != 0) {
+      // Lo más probable es que el país configurado no permita ese canal (p. ej. 14).
+      // Se avisa una vez y se vuelve a recorrer todos, para no repetir el error cada ciclo.
+      emitir_error("canal no permitido; vuelvo a canal 0");
+      canal = 0;
+      return;  // reintenta en el próximo loop()
+    }
   } else {
     ble_termino = false;
     ok = escaner->start(SEG_BLE, al_terminar_ble, false);
@@ -192,9 +203,12 @@ void revisar_ble() {
   bool termino = ble_termino;  // leído antes de vaciar: lo encolado antes del fin entra en este barrido
   Aviso a;
   while (xQueueReceive(cola_ble, &a, 0) == pdTRUE) {
-    if (fase == Fase::ble && limitador.permitir(a.mac, a.ts) &&
-        emitir(proto::armar_ble(buf, a.mac, a.name, a.name_len, a.rssi, a.ts)))
+    // La MAC gasta su segundo solo si la línea de verdad salió.
+    if (fase == Fase::ble && limitador.listo(a.mac, a.ts) &&
+        emitir(proto::armar_ble(buf, a.mac, a.name, a.name_len, a.rssi, a.ts))) {
+      limitador.anotar(a.mac, a.ts);
       n_fase++;
+    }
   }
   if (fase != Fase::ble) return;
   if (!termino && millis() - inicio_fase > SEG_BLE * 1000 + 2000) {
