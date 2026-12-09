@@ -25,7 +25,7 @@ Los paquetes sway, greetd, foot y fuzzel ya traen su propio `/etc/sway/config`, 
 - greetd se lanza con `--config /etc/greetd/deck.toml`;
 - `deck-sway` antepone `/etc/deck/xdg` a `XDG_CONFIG_DIRS`, y así foot y fuzzel encuentran su config; mako se lanza con `-c`.
 
-Una config en `~/.config/foot/` o en `~/.config/fuzzel/` sigue mandando sobre la del paquete.
+Una config en `~/.config/foot/` o en `~/.config/fuzzel/` sigue mandando sobre la del paquete. Falta comprobar en la fase 2 que foot y fuzzel de verdad toman la de `/etc/deck/xdg`: si no, fuzzel queda con `dpi-aware=auto` y la letra sale enorme.
 
 ## Giro de la pantalla
 
@@ -64,7 +64,7 @@ La unidad se habilita con el preset (`systemctl preset deck-sesion.service`, o `
 sh pmos/deck-ui/test/test_deck_status.sh
 ```
 
-Corre `deck-status --una-vez` contra los árboles falsos de `test/sysfs-falso/` y compara con `esperado.json`. Funciona con el `/bin/sh` del Mac y con busybox. Las variables que usa la prueba también sirven a mano:
+Corre `deck-status --una-vez` contra los árboles falsos de `test/sysfs-falso/` y compara con `esperado.json`. Pasa con el `/bin/sh` del Mac. Está escrita para el `sh` de busybox también, pero ahí no se ha corrido. Las variables que usa la prueba también sirven a mano:
 
 - `DECK_SYSFS` y `DECK_DEV` cambian `/sys` y `/dev`;
 - `DECK_FECHA` reemplaza la salida de `date '+%Y %m %d %u %H:%M'`, por ejemplo `DECK_FECHA='2026 12 09 3 21:40'`;

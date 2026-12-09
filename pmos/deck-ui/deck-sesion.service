@@ -4,7 +4,7 @@
 [Unit]
 Description=Sesión gráfica del deck (greetd y sway)
 After=systemd-user-sessions.service getty@tty1.service
-Conflicts=getty@tty1.service
+Conflicts=getty@tty1.service greetd.service
 StartLimitIntervalSec=60
 StartLimitBurst=3
 OnFailure=deck-respaldo@tty2.service
