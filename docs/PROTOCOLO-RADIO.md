@@ -5,7 +5,7 @@ Contrato entre el firmware de la ESP32 (`firmware/deck-radio/`) y quien lo lea: 
 ## Transporte
 - USB-CDC. En la ESP32-C6 es el USB Serial/JTAG nativo, VID:PID `303a:1001`, y en Linux aparece como `/dev/ttyACM*`. El host lo abre por `/dev/serial/by-id/usb-Espressif*`.
 - Por ser USB-CDC, la velocidad se ignora; el host configura 115200 8N1 por compatibilidad.
-- Cada mensaje es **una línea UTF-8 con un objeto JSON** que termina en `\n`, y no puede pasar de **512 bytes**. Las líneas más largas no se emiten.
+- Cada mensaje es **una línea UTF-8 con un objeto JSON** que termina en `\n`, y no puede pasar de **512 bytes** (sin contar el `\n`). Las líneas más largas no se emiten.
 - Las cadenas escapan `"`, `\` y los caracteres de control (`\u00XX`). Un SSID que no sea UTF-8 válido se manda en hexadecimal, en el campo `ssid_hex`, con `ssid` vacío.
 
 ## Mensajes de la ESP32 al host (campo `t`)
