@@ -1,13 +1,15 @@
-// deck-radio: la ESP32-C6 escanea Wi-Fi y BLE y lo manda por USB-CDC como
-// líneas JSON (docs/PROTOCOLO-RADIO.md). Solo escucha: no transmite tramas de
-// ataque. El barrido Wi-Fi activo manda los probe request normales de
-// cualquier equipo que busca redes; el BLE es pasivo.
+// deck-radio: la ESP32-C6 escanea Wi-Fi y BLE y lo manda como líneas JSON
+// (docs/PROTOCOLO-RADIO.md) por USB-CDC y por BLE GATT, los dos a la vez. Solo
+// escucha: no transmite tramas de ataque. El barrido Wi-Fi activo manda los
+// probe request normales de cualquier equipo que busca redes; el BLE es pasivo.
 #include <Arduino.h>
 #include <BLEDevice.h>
 #include <BLEScan.h>
 #include <WiFi.h>
 #include <esp_timer.h>
 #include <protocolo.h>
+
+#include "ble_gatt.h"
 
 #if ARDUINO_USB_CDC_ON_BOOT != 1
 #error "deck-radio necesita ARDUINO_USB_CDC_ON_BOOT=1: Serial tiene que ser el USB nativo"
@@ -20,6 +22,11 @@ constexpr const char *CHIP = "esp32c6";
 constexpr uint32_t MS_POR_CANAL = 120;      // barrido Wi-Fi activo, por canal
 constexpr uint32_t LIMITE_WIFI_MS = 10000;  // si el barrido no termina, se da por perdido
 constexpr uint32_t SEG_BLE = 5;             // duración de cada barrido BLE
+// Con un central BLE conectado, el barrido BLE baja de 90/100 ms a 40/160 ms y
+// entre barridos Wi-Fi hay una pausa (ver "Coexistencia" en el protocolo).
+constexpr uint32_t VENTANA_BLE_MS = 90, INTERVALO_BLE_MS = 100;
+constexpr uint32_t VENTANA_BLE_CONECTADO_MS = 40, INTERVALO_BLE_CONECTADO_MS = 160;
+constexpr uint32_t PAUSA_WIFI_CONECTADO_MS = 250;
 constexpr uint32_t CADA_ESTADO_MS = 5000;
 constexpr uint32_t ESPERA_REINTENTO_MS = 1000;
 
@@ -37,7 +44,8 @@ Fase ultima = Fase::ble;  // así el primer barrido de "ambos" es Wi-Fi
 uint32_t inicio_fase = 0, n_fase = 0, ultimo_estado = 0, no_antes_de = 0;
 
 char buf[proto::TAM_BUF];
-proto::LectorLineas lector;
+proto::LectorLineas lector;      // órdenes por USB
+proto::LectorLineas lector_ble;  // órdenes por BLE: no se mezclan medias líneas
 proto::LimitadorMac limitador;
 
 // Lo que el callback BLE (otra tarea) deja en la cola; solo loop() escribe.
@@ -67,21 +75,28 @@ class AlVerBle : public BLEAdvertisedDeviceCallbacks {
 
 void al_terminar_ble(BLEScanResults) { ble_termino = true; }
 
-// Líneas botadas porque el host no leía a tiempo. Sin campo en el protocolo
+// Líneas botadas porque ningún host leía a tiempo. Sin campo en el protocolo
 // v1: se ve con un depurador o se agrega a `estado` en una versión futura.
 uint32_t descartadas = 0;
 
-// Escribe la línea de `buf` entera o no la escribe. Si el host no lee, el
-// buffer se llena y se bota la línea al tiro, sin esperar ni cortarla.
+// Entrega la línea de `buf` por todos los transportes con un host: el USB y el
+// BLE suscrito. En cada uno va entera o no va: si el host no lee, el buffer se
+// llena y se bota la línea al tiro, sin esperar ni cortarla. Devuelve true si
+// salió por alguno (o si nadie escucha, como cuando no hay host USB).
 bool emitir(size_t n) {
   if (n == 0) return false;
-  if (Serial && Serial.availableForWrite() < (int)n) {
-    descartadas++;
-    return false;
+  bool usb_atento = Serial, usb_salio = false;
+  if (!usb_atento || Serial.availableForWrite() >= (int)n) {
+    // Sin host, el core bota lo más viejo del buffer y deja lo nuevo.
+    Serial.write(reinterpret_cast<const uint8_t *>(buf), n);
+    usb_salio = true;
   }
-  // Sin host, el core bota lo más viejo del buffer y deja lo nuevo.
-  Serial.write(reinterpret_cast<const uint8_t *>(buf), n);
-  return true;
+  bool ble_atento = ble_gatt::activo();
+  bool ble_salio = ble_atento && ble_gatt::encolar(buf, n);
+  if (!usb_atento && !ble_atento) return true;
+  if ((usb_atento && usb_salio) || ble_salio) return true;
+  descartadas++;
+  return false;
 }
 
 const char *nombre_modo() {
@@ -136,15 +151,23 @@ void atender(const proto::Resultado &r) {
   emitir(proto::armar_ok(buf, proto::nombre_orden(r.orden)));
 }
 
+void alimentar(proto::LectorLineas &l, char c) {
+  switch (l.agregar(c)) {
+    case proto::LectorLineas::linea: atender(proto::parsear_orden(l.texto(), l.largo())); break;
+    case proto::LectorLineas::linea_larga:
+      emitir(proto::armar_error(buf, "json_invalido", "linea de mas de 512 bytes"));
+      break;
+    default: break;
+  }
+}
+
+// Las órdenes llegan por USB o por BLE; da igual por dónde, se atienden igual.
 void leer_ordenes() {
-  while (Serial.available() > 0) {
-    switch (lector.agregar(static_cast<char>(Serial.read()))) {
-      case proto::LectorLineas::linea: atender(proto::parsear_orden(lector.texto(), lector.largo())); break;
-      case proto::LectorLineas::linea_larga:
-        emitir(proto::armar_error(buf, "json_invalido", "linea de mas de 512 bytes"));
-        break;
-      default: break;
-    }
+  while (Serial.available() > 0) alimentar(lector, static_cast<char>(Serial.read()));
+  ble_gatt::Trozo t;
+  while (ble_gatt::sacar(t)) {
+    if (t.n == 0) lector_ble = proto::LectorLineas();  // conexión nueva
+    for (uint8_t i = 0; i < t.n; i++) alimentar(lector_ble, static_cast<char>(t.d[i]));
   }
 }
 
@@ -167,6 +190,9 @@ void iniciar_fase() {
     }
   } else {
     ble_termino = false;
+    bool con_central = ble_gatt::conectado();  // la ventana vale desde este barrido
+    escaner->setInterval(con_central ? INTERVALO_BLE_CONECTADO_MS : INTERVALO_BLE_MS);
+    escaner->setWindow(con_central ? VENTANA_BLE_CONECTADO_MS : VENTANA_BLE_MS);
     ok = escaner->start(SEG_BLE, al_terminar_ble, false);
   }
   if (ok) {
@@ -189,6 +215,8 @@ void revisar_wifi() {
         n_fase++;
     }
     emitir(proto::armar_fin(buf, "wifi", n_fase, millis() - inicio_fase));
+    // Aire para la conexión BLE entre un barrido Wi-Fi y el siguiente.
+    if (ble_gatt::conectado()) no_antes_de = millis() + PAUSA_WIFI_CONECTADO_MS;
   } else if (r == WIFI_SCAN_FAILED || millis() - inicio_fase > LIMITE_WIFI_MS) {
     emitir_error("fallo el barrido wifi");
     no_antes_de = millis() + ESPERA_REINTENTO_MS;
@@ -231,18 +259,20 @@ void setup() {
   WiFi.mode(WIFI_STA);  // solo para barrer; nunca se conecta a nada
   WiFi.disconnect();
 
-  BLEDevice::init("");
+  BLEDevice::init("deck-radio");  // el nombre que anuncia el servidor GATT
   escaner = BLEDevice::getScan();
   escaner->setAdvertisedDeviceCallbacks(&al_ver_ble, true);  // con duplicados: el límite de 1/s lo pone el limitador
   escaner->setActiveScan(false);                              // pasivo: no manda scan requests
-  escaner->setInterval(100);
-  escaner->setWindow(90);
+  escaner->setInterval(INTERVALO_BLE_MS);                     // iniciar_fase() lo ajusta si hay un central conectado
+  escaner->setWindow(VENTANA_BLE_MS);
+  ble_gatt::iniciar();
 
   emitir(proto::armar_hola(buf, FW, CHIP));
 }
 
 void loop() {
   leer_ordenes();
+  ble_gatt::bombear();
   revisar_ble();
   if (fase == Fase::wifi) revisar_wifi();
   if (fase == Fase::libre) iniciar_fase();
