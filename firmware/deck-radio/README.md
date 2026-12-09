@@ -38,15 +38,7 @@ pio test -e native     # pruebas de lib/protocolo en el PC
 
 Con un clon recién hecho, PlatformIO necesita red una vez para bajar la plataforma `espressif32@8.0.0`, el core Arduino y Unity.
 
-### Notas de compilación sin red (solo esta máquina)
-
-Sirven solo para compilar sin red con paquetes que ya estén en disco. Nada de esto va al repo:
-
-- `local.ini` (lo carga `extra_configs` e ignorado por git) agrega un `platform_packages` con `framework-arduinoespressif32-esp32c6-libs @ symlink://.local/esp32c6-libs`.
-- `.local/esp32c6-libs/` (ignorada) es un envoltorio: un `package.json` (versión 3.3.12) más enlaces simbólicos a las libs C6 del core 3.3.12 que ya estaban instaladas en otra carpeta de PlatformIO.
-- Unity se copió a mano a `.pio/libdeps/native/Unity` desde otro proyecto.
-- **Efecto global:** PlatformIO deja el archivo `~/.platformio/packages/framework-arduinoespressif32-esp32c6-libs.pio-link` apuntando a este envoltorio. Mientras exista, cualquier otro proyecto Arduino para C6 con `espressif32@8.0.0` en esta máquina usa el mismo envoltorio, y si se borra `.local/` el enlace queda roto.
-- **Para deshacerlo:** borra ese archivo `.pio-link` y después `local.ini` y `.local/`. La próxima compilación con red baja el paquete oficial.
+Para compilar sin red hace falta tener ya instalados los paquetes de PlatformIO.
 
 Para revisar las líneas con el validador del repo:
 

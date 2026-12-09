@@ -2,6 +2,8 @@
 
 Spec: [`docs/ENTORNO-GRAFICO.md`](ENTORNO-GRAFICO.md) (v2) y [`docs/PROTOCOLO-RADIO.md`](PROTOCOLO-RADIO.md).
 
+> **Nota:** Lo construido difiere en detalles del texto de las tareas (unidad propia en vez de drop-in, Wi-Fi por `wireless/`, JSON i3bar); la referencia es `pmos/deck-ui/README.md` y la spec.
+
 ## Global Constraints
 - Los documentos y comentarios van en **español de Chile**, claros y sin relleno.
 - **Sin datos privados en el repo**, que es público: ni números de serie, ni rutas personales (`/Users/...`), ni nombres de personas, ni IP de la casa. Las únicas IP permitidas son las de la red USB (`172.16.42.1` y `172.16.42.2`).
