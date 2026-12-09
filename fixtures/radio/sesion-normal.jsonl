@@ -1,0 +1,160 @@
+{"t":"hola","v":1,"fw":"deck-radio 0.1.0","chip":"esp32c6","caps":["wifi","ble"]}
+{"t":"ble","mac":"02:00:00:00:01:01","name":"","rssi":-48,"ts":300}
+{"t":"wifi","bssid":"02:00:00:00:00:01","ssid":"Casa Bruma","ch":1,"rssi":-35,"auth":"open","ts":450}
+{"t":"wifi","bssid":"02:00:00:00:00:02","ssid":"Cafetería Ñandú","ch":6,"rssi":-43,"auth":"wep","ts":520}
+{"t":"wifi","bssid":"02:00:00:00:00:03","ssid":"","ch":11,"rssi":-51,"auth":"wpa","ts":590}
+{"t":"wifi","bssid":"02:00:00:00:00:04","ssid":"Casa \"Los Pinos\"","ch":3,"rssi":-59,"auth":"wpa2","ts":660}
+{"t":"ble","mac":"02:00:00:00:01:02","name":"Pulsera-7F","rssi":-53,"ts":700}
+{"t":"wifi","bssid":"02:00:00:00:00:05","ssid":"Taller Norte","ch":9,"rssi":-67,"auth":"wpa3","ts":730}
+{"t":"wifi","bssid":"02:00:00:00:00:06","ssid":"Depto 4B","ch":13,"rssi":-70,"auth":"wpa2-ent","ts":800}
+{"t":"wifi","bssid":"02:00:00:00:00:07","ssid":"Pingüino Wifi","ch":2,"rssi":-78,"auth":"otro","ts":870}
+{"t":"wifi","bssid":"02:00:00:00:00:08","ssid":"Wifi Vecino","ch":7,"rssi":-86,"auth":"open","ts":940}
+{"t":"wifi","bssid":"02:00:00:00:00:09","ssid":"Oficina Sur","ch":4,"rssi":-94,"auth":"wep","ts":1010}
+{"t":"wifi","bssid":"02:00:00:00:00:0a","ssid":"Invitados","ch":10,"rssi":-45,"auth":"wpa","ts":1080}
+{"t":"ble","mac":"02:00:00:00:01:03","name":"","rssi":-58,"ts":1100}
+{"t":"wifi","bssid":"02:00:00:00:00:0b","ssid":"Panadería La Espiga","ch":5,"rssi":-48,"auth":"wpa2","ts":1150}
+{"t":"wifi","bssid":"02:00:00:00:00:0c","ssid":"Kiosko Luz","ch":12,"rssi":-56,"auth":"wpa3","ts":1220}
+{"t":"wifi","bssid":"02:00:00:00:00:0d","ssid":"Radio Faro","ch":8,"rssi":-64,"auth":"wpa2-ent","ts":1290}
+{"t":"wifi","bssid":"02:00:00:00:00:0e","ssid":"Torre Alta","ch":1,"rssi":-72,"auth":"otro","ts":1360}
+{"t":"wifi","bssid":"02:00:00:00:00:0f","ssid":"Mate y Pan","ch":6,"rssi":-80,"auth":"open","ts":1430}
+{"t":"wifi","bssid":"02:00:00:00:00:10","ssid":"Escuela Rural 12","ch":11,"rssi":-83,"auth":"wep","ts":1500}
+{"t":"ble","mac":"02:00:00:00:01:04","name":"Audífonos Z","rssi":-63,"ts":1500}
+{"t":"wifi","bssid":"02:00:00:00:00:11","ssid":"Biblioteca Móvil","ch":3,"rssi":-91,"auth":"wpa","ts":1570}
+{"t":"wifi","bssid":"02:00:00:00:00:12","ssid":"Camping Lago","ch":9,"rssi":-42,"auth":"wpa2","ts":1640}
+{"t":"wifi","bssid":"02:00:00:00:00:13","ssid":"Almacén El Roble","ch":13,"rssi":-50,"auth":"wpa3","ts":1710}
+{"t":"wifi","bssid":"02:00:00:00:00:14","ssid":"Garage Lab","ch":2,"rssi":-58,"auth":"wpa2-ent","ts":1780}
+{"t":"wifi","bssid":"02:00:00:00:00:15","ssid":"Estudio 7","ch":7,"rssi":-61,"auth":"otro","ts":1850}
+{"t":"ble","mac":"02:00:00:00:01:05","name":"Sensor Temp","rssi":-68,"ts":1900}
+{"t":"wifi","bssid":"02:00:00:00:00:16","ssid":"Clínica Sol","ch":4,"rssi":-69,"auth":"open","ts":1920}
+{"t":"wifi","bssid":"02:00:00:00:00:17","ssid":"Hogar Alerce","ch":10,"rssi":-77,"auth":"wep","ts":1990}
+{"t":"wifi","bssid":"02:00:00:00:00:18","ssid":"Cabaña Copihue","ch":5,"rssi":-85,"auth":"wpa","ts":2060}
+{"t":"wifi","bssid":"02:00:00:00:00:19","ssid":"Quincho Grande","ch":12,"rssi":-93,"auth":"wpa2","ts":2130}
+{"t":"wifi","bssid":"02:00:00:00:00:1a","ssid":"Mirador","ch":8,"rssi":-39,"auth":"wpa3","ts":2200}
+{"t":"wifi","bssid":"02:00:00:00:00:1b","ssid":"Terraza 3","ch":1,"rssi":-47,"auth":"wpa2-ent","ts":2270}
+{"t":"ble","mac":"02:00:00:00:01:06","name":"","rssi":-73,"ts":2300}
+{"t":"wifi","bssid":"02:00:00:00:00:1c","ssid":"Bodega 3","ch":6,"rssi":-55,"auth":"otro","ts":2340}
+{"t":"wifi","bssid":"02:00:00:00:00:1d","ssid":"Zona Libre","ch":11,"rssi":-63,"auth":"open","ts":2410}
+{"t":"wifi","bssid":"02:00:00:00:00:1e","ssid":"Café Ámbar","ch":3,"rssi":-71,"auth":"wep","ts":2480}
+{"t":"wifi","bssid":"02:00:00:00:00:1f","ssid":"Router-Invitados","ch":9,"rssi":-74,"auth":"wpa","ts":2550}
+{"t":"wifi","bssid":"02:00:00:00:00:20","ssid":"IPCAM-patio","ch":13,"rssi":-82,"auth":"wpa2","ts":2620}
+{"t":"wifi","bssid":"02:00:00:00:00:21","ssid":"Impresora 3D","ch":2,"rssi":-90,"auth":"wpa3","ts":2690}
+{"t":"ble","mac":"02:00:00:00:01:07","name":"Tag-0042","rssi":-78,"ts":2700}
+{"t":"wifi","bssid":"02:00:00:00:00:22","ssid":"Tienda Sol","ch":7,"rssi":-41,"auth":"wpa2-ent","ts":2760}
+{"t":"wifi","bssid":"02:00:00:00:00:23","ssid":"Sala de Juegos","ch":4,"rssi":-49,"auth":"otro","ts":2830}
+{"t":"wifi","bssid":"02:00:00:00:00:24","ssid":"Lab Robótica","ch":10,"rssi":-52,"auth":"open","ts":2900}
+{"t":"wifi","bssid":"02:00:00:00:00:25","ssid":"sensor-hub","ch":5,"rssi":-60,"auth":"wep","ts":2970}
+{"t":"wifi","bssid":"02:00:00:00:00:26","ssid":"deck-lab","ch":12,"rssi":-68,"auth":"wpa","ts":3040}
+{"t":"ble","mac":"02:00:00:00:01:08","name":"Lámpara Cuarto","rssi":-83,"ts":3100}
+{"t":"wifi","bssid":"02:00:00:00:00:27","ssid":"Hotspot Móvil","ch":8,"rssi":-76,"auth":"wpa2","ts":3110}
+{"t":"wifi","bssid":"02:00:00:00:00:28","ssid":"TestNet-A","ch":14,"rssi":-84,"auth":"wpa3","ts":3180}
+{"t":"fin","tipo":"wifi","n":40,"ms":2950}
+{"t":"ble","mac":"02:00:00:00:01:09","name":"","rssi":-88,"ts":3500}
+{"t":"ble","mac":"02:00:00:00:01:0a","name":"Cerradura","rssi":-48,"ts":3900}
+{"t":"fin","tipo":"ble","n":10,"ms":4200}
+{"t":"estado","escaneo":"ambos","canal":0,"uptime":5,"vbat_mv":null}
+{"t":"ble","mac":"02:00:00:00:01:0b","name":"Reloj Fit","rssi":-53,"ts":5300}
+{"t":"wifi","bssid":"02:00:00:00:00:01","ssid":"Casa Bruma","ch":1,"rssi":-38,"auth":"open","ts":5450}
+{"t":"wifi","bssid":"02:00:00:00:00:02","ssid":"Cafetería Ñandú","ch":6,"rssi":-46,"auth":"wep","ts":5520}
+{"t":"wifi","bssid":"02:00:00:00:00:03","ssid":"","ch":11,"rssi":-49,"auth":"wpa","ts":5590}
+{"t":"wifi","bssid":"02:00:00:00:00:04","ssid":"Casa \"Los Pinos\"","ch":3,"rssi":-57,"auth":"wpa2","ts":5660}
+{"t":"ble","mac":"02:00:00:00:01:0c","name":"","rssi":-58,"ts":5700}
+{"t":"wifi","bssid":"02:00:00:00:00:05","ssid":"Taller Norte","ch":9,"rssi":-65,"auth":"wpa3","ts":5730}
+{"t":"wifi","bssid":"02:00:00:00:00:06","ssid":"Depto 4B","ch":13,"rssi":-73,"auth":"wpa2-ent","ts":5800}
+{"t":"wifi","bssid":"02:00:00:00:00:07","ssid":"Pingüino Wifi","ch":2,"rssi":-81,"auth":"otro","ts":5870}
+{"t":"wifi","bssid":"02:00:00:00:00:08","ssid":"Wifi Vecino","ch":7,"rssi":-84,"auth":"open","ts":5940}
+{"t":"wifi","bssid":"02:00:00:00:00:09","ssid":"Oficina Sur","ch":4,"rssi":-92,"auth":"wep","ts":6010}
+{"t":"wifi","bssid":"02:00:00:00:00:0a","ssid":"Invitados","ch":10,"rssi":-43,"auth":"wpa","ts":6080}
+{"t":"ble","mac":"02:00:00:00:01:0d","name":"Parlante Mini","rssi":-63,"ts":6100}
+{"t":"wifi","bssid":"02:00:00:00:00:0b","ssid":"Panadería La Espiga","ch":5,"rssi":-51,"auth":"wpa2","ts":6150}
+{"t":"wifi","bssid":"02:00:00:00:00:0c","ssid":"Kiosko Luz","ch":12,"rssi":-59,"auth":"wpa3","ts":6220}
+{"t":"wifi","bssid":"02:00:00:00:00:0d","ssid":"Radio Faro","ch":8,"rssi":-62,"auth":"wpa2-ent","ts":6290}
+{"t":"wifi","bssid":"02:00:00:00:00:0e","ssid":"Torre Alta","ch":1,"rssi":-70,"auth":"otro","ts":6360}
+{"t":"wifi","bssid":"02:00:00:00:00:0f","ssid":"Mate y Pan","ch":6,"rssi":-78,"auth":"open","ts":6430}
+{"t":"wifi","bssid":"02:00:00:00:00:10","ssid":"Escuela Rural 12","ch":11,"rssi":-86,"auth":"wep","ts":6500}
+{"t":"ble","mac":"02:00:00:00:01:0e","name":"Balanza","rssi":-68,"ts":6500}
+{"t":"wifi","bssid":"02:00:00:00:00:11","ssid":"Biblioteca Móvil","ch":3,"rssi":-94,"auth":"wpa","ts":6570}
+{"t":"wifi","bssid":"02:00:00:00:00:12","ssid":"Camping Lago","ch":9,"rssi":-40,"auth":"wpa2","ts":6640}
+{"t":"wifi","bssid":"02:00:00:00:00:13","ssid":"Almacén El Roble","ch":13,"rssi":-48,"auth":"wpa3","ts":6710}
+{"t":"wifi","bssid":"02:00:00:00:00:14","ssid":"Garage Lab","ch":2,"rssi":-56,"auth":"wpa2-ent","ts":6780}
+{"t":"wifi","bssid":"02:00:00:00:00:15","ssid":"Estudio 7","ch":7,"rssi":-64,"auth":"otro","ts":6850}
+{"t":"ble","mac":"02:00:00:00:01:0f","name":"","rssi":-73,"ts":6900}
+{"t":"wifi","bssid":"02:00:00:00:00:16","ssid":"Clínica Sol","ch":4,"rssi":-72,"auth":"open","ts":6920}
+{"t":"wifi","bssid":"02:00:00:00:00:17","ssid":"Hogar Alerce","ch":10,"rssi":-75,"auth":"wep","ts":6990}
+{"t":"wifi","bssid":"02:00:00:00:00:18","ssid":"Cabaña Copihue","ch":5,"rssi":-83,"auth":"wpa","ts":7060}
+{"t":"wifi","bssid":"02:00:00:00:00:19","ssid":"Quincho Grande","ch":12,"rssi":-91,"auth":"wpa2","ts":7130}
+{"t":"wifi","bssid":"02:00:00:00:00:1a","ssid":"Mirador","ch":8,"rssi":-42,"auth":"wpa3","ts":7200}
+{"t":"wifi","bssid":"02:00:00:00:00:1b","ssid":"Terraza 3","ch":1,"rssi":-50,"auth":"wpa2-ent","ts":7270}
+{"t":"ble","mac":"02:00:00:00:01:10","name":"Control Remoto","rssi":-78,"ts":7300}
+{"t":"wifi","bssid":"02:00:00:00:00:1c","ssid":"Bodega 3","ch":6,"rssi":-53,"auth":"otro","ts":7340}
+{"t":"wifi","bssid":"02:00:00:00:00:1d","ssid":"Zona Libre","ch":11,"rssi":-61,"auth":"open","ts":7410}
+{"t":"wifi","bssid":"02:00:00:00:00:1e","ssid":"Café Ámbar","ch":3,"rssi":-69,"auth":"wep","ts":7480}
+{"t":"wifi","bssid":"02:00:00:00:00:1f","ssid":"Router-Invitados","ch":9,"rssi":-77,"auth":"wpa","ts":7550}
+{"t":"wifi","bssid":"02:00:00:00:00:20","ssid":"IPCAM-patio","ch":13,"rssi":-85,"auth":"wpa2","ts":7620}
+{"t":"wifi","bssid":"02:00:00:00:00:21","ssid":"Impresora 3D","ch":2,"rssi":-88,"auth":"wpa3","ts":7690}
+{"t":"ble","mac":"02:00:00:00:01:11","name":"Tag-0099","rssi":-83,"ts":7700}
+{"t":"wifi","bssid":"02:00:00:00:00:22","ssid":"Tienda Sol","ch":7,"rssi":-39,"auth":"wpa2-ent","ts":7760}
+{"t":"wifi","bssid":"02:00:00:00:00:23","ssid":"Sala de Juegos","ch":4,"rssi":-47,"auth":"otro","ts":7830}
+{"t":"wifi","bssid":"02:00:00:00:00:24","ssid":"Lab Robótica","ch":10,"rssi":-55,"auth":"open","ts":7900}
+{"t":"wifi","bssid":"02:00:00:00:00:25","ssid":"sensor-hub","ch":5,"rssi":-63,"auth":"wep","ts":7970}
+{"t":"wifi","bssid":"02:00:00:00:00:26","ssid":"deck-lab","ch":12,"rssi":-66,"auth":"wpa","ts":8040}
+{"t":"ble","mac":"02:00:00:00:01:12","name":"","rssi":-88,"ts":8100}
+{"t":"wifi","bssid":"02:00:00:00:00:27","ssid":"Hotspot Móvil","ch":8,"rssi":-74,"auth":"wpa2","ts":8110}
+{"t":"wifi","bssid":"02:00:00:00:00:28","ssid":"TestNet-A","ch":14,"rssi":-82,"auth":"wpa3","ts":8180}
+{"t":"fin","tipo":"wifi","n":40,"ms":2950}
+{"t":"ble","mac":"02:00:00:00:01:13","name":"Termómetro","rssi":-48,"ts":8500}
+{"t":"ble","mac":"02:00:00:00:01:14","name":"Cámara Mini","rssi":-53,"ts":8900}
+{"t":"fin","tipo":"ble","n":10,"ms":4200}
+{"t":"estado","escaneo":"ambos","canal":0,"uptime":10,"vbat_mv":null}
+{"t":"ble","mac":"02:00:00:00:01:15","name":"","rssi":-58,"ts":10300}
+{"t":"wifi","bssid":"02:00:00:00:00:01","ssid":"Casa Bruma","ch":1,"rssi":-36,"auth":"open","ts":10450}
+{"t":"wifi","bssid":"02:00:00:00:00:02","ssid":"Cafetería Ñandú","ch":6,"rssi":-44,"auth":"wep","ts":10520}
+{"t":"wifi","bssid":"02:00:00:00:00:03","ssid":"","ch":11,"rssi":-52,"auth":"wpa","ts":10590}
+{"t":"wifi","bssid":"02:00:00:00:00:04","ssid":"Casa \"Los Pinos\"","ch":3,"rssi":-60,"auth":"wpa2","ts":10660}
+{"t":"ble","mac":"02:00:00:00:01:16","name":"Teclado BT","rssi":-63,"ts":10700}
+{"t":"wifi","bssid":"02:00:00:00:00:05","ssid":"Taller Norte","ch":9,"rssi":-63,"auth":"wpa3","ts":10730}
+{"t":"wifi","bssid":"02:00:00:00:00:06","ssid":"Depto 4B","ch":13,"rssi":-71,"auth":"wpa2-ent","ts":10800}
+{"t":"wifi","bssid":"02:00:00:00:00:07","ssid":"Pingüino Wifi","ch":2,"rssi":-79,"auth":"otro","ts":10870}
+{"t":"wifi","bssid":"02:00:00:00:00:08","ssid":"Wifi Vecino","ch":7,"rssi":-87,"auth":"open","ts":10940}
+{"t":"wifi","bssid":"02:00:00:00:00:09","ssid":"Oficina Sur","ch":4,"rssi":-95,"auth":"wep","ts":11010}
+{"t":"wifi","bssid":"02:00:00:00:00:0a","ssid":"Invitados","ch":10,"rssi":-41,"auth":"wpa","ts":11080}
+{"t":"ble","mac":"02:00:00:00:01:17","name":"Mouse BT","rssi":-68,"ts":11100}
+{"t":"wifi","bssid":"02:00:00:00:00:0b","ssid":"Panadería La Espiga","ch":5,"rssi":-49,"auth":"wpa2","ts":11150}
+{"t":"wifi","bssid":"02:00:00:00:00:0c","ssid":"Kiosko Luz","ch":12,"rssi":-57,"auth":"wpa3","ts":11220}
+{"t":"wifi","bssid":"02:00:00:00:00:0d","ssid":"Radio Faro","ch":8,"rssi":-65,"auth":"wpa2-ent","ts":11290}
+{"t":"wifi","bssid":"02:00:00:00:00:0e","ssid":"Torre Alta","ch":1,"rssi":-73,"auth":"otro","ts":11360}
+{"t":"wifi","bssid":"02:00:00:00:00:0f","ssid":"Mate y Pan","ch":6,"rssi":-76,"auth":"open","ts":11430}
+{"t":"wifi","bssid":"02:00:00:00:00:10","ssid":"Escuela Rural 12","ch":11,"rssi":-84,"auth":"wep","ts":11500}
+{"t":"ble","mac":"02:00:00:00:01:18","name":"","rssi":-73,"ts":11500}
+{"t":"wifi","bssid":"02:00:00:00:00:11","ssid":"Biblioteca Móvil","ch":3,"rssi":-92,"auth":"wpa","ts":11570}
+{"t":"wifi","bssid":"02:00:00:00:00:12","ssid":"Camping Lago","ch":9,"rssi":-43,"auth":"wpa2","ts":11640}
+{"t":"wifi","bssid":"02:00:00:00:00:13","ssid":"Almacén El Roble","ch":13,"rssi":-51,"auth":"wpa3","ts":11710}
+{"t":"wifi","bssid":"02:00:00:00:00:14","ssid":"Garage Lab","ch":2,"rssi":-54,"auth":"wpa2-ent","ts":11780}
+{"t":"wifi","bssid":"02:00:00:00:00:15","ssid":"Estudio 7","ch":7,"rssi":-62,"auth":"otro","ts":11850}
+{"t":"ble","mac":"02:00:00:00:01:19","name":"Pulsera-A2","rssi":-78,"ts":11900}
+{"t":"wifi","bssid":"02:00:00:00:00:16","ssid":"Clínica Sol","ch":4,"rssi":-70,"auth":"open","ts":11920}
+{"t":"wifi","bssid":"02:00:00:00:00:17","ssid":"Hogar Alerce","ch":10,"rssi":-78,"auth":"wep","ts":11990}
+{"t":"wifi","bssid":"02:00:00:00:00:18","ssid":"Cabaña Copihue","ch":5,"rssi":-86,"auth":"wpa","ts":12060}
+{"t":"wifi","bssid":"02:00:00:00:00:19","ssid":"Quincho Grande","ch":12,"rssi":-89,"auth":"wpa2","ts":12130}
+{"t":"wifi","bssid":"02:00:00:00:00:1a","ssid":"Mirador","ch":8,"rssi":-40,"auth":"wpa3","ts":12200}
+{"t":"wifi","bssid":"02:00:00:00:00:1b","ssid":"Terraza 3","ch":1,"rssi":-48,"auth":"wpa2-ent","ts":12270}
+{"t":"ble","mac":"02:00:00:00:01:1a","name":"Luz Escritorio","rssi":-83,"ts":12300}
+{"t":"wifi","bssid":"02:00:00:00:00:1c","ssid":"Bodega 3","ch":6,"rssi":-56,"auth":"otro","ts":12340}
+{"t":"wifi","bssid":"02:00:00:00:00:1d","ssid":"Zona Libre","ch":11,"rssi":-64,"auth":"open","ts":12410}
+{"t":"wifi","bssid":"02:00:00:00:00:1e","ssid":"Café Ámbar","ch":3,"rssi":-67,"auth":"wep","ts":12480}
+{"t":"wifi","bssid":"02:00:00:00:00:1f","ssid":"Router-Invitados","ch":9,"rssi":-75,"auth":"wpa","ts":12550}
+{"t":"wifi","bssid":"02:00:00:00:00:20","ssid":"IPCAM-patio","ch":13,"rssi":-83,"auth":"wpa2","ts":12620}
+{"t":"wifi","bssid":"02:00:00:00:00:21","ssid":"Impresora 3D","ch":2,"rssi":-91,"auth":"wpa3","ts":12690}
+{"t":"ble","mac":"02:00:00:00:01:1b","name":"","rssi":-88,"ts":12700}
+{"t":"wifi","bssid":"02:00:00:00:00:22","ssid":"Tienda Sol","ch":7,"rssi":-42,"auth":"wpa2-ent","ts":12760}
+{"t":"wifi","bssid":"02:00:00:00:00:23","ssid":"Sala de Juegos","ch":4,"rssi":-45,"auth":"otro","ts":12830}
+{"t":"wifi","bssid":"02:00:00:00:00:24","ssid":"Lab Robótica","ch":10,"rssi":-53,"auth":"open","ts":12900}
+{"t":"wifi","bssid":"02:00:00:00:00:25","ssid":"sensor-hub","ch":5,"rssi":-61,"auth":"wep","ts":12970}
+{"t":"wifi","bssid":"02:00:00:00:00:26","ssid":"deck-lab","ch":12,"rssi":-69,"auth":"wpa","ts":13040}
+{"t":"ble","mac":"02:00:00:00:01:1c","name":"Sensor Puerta","rssi":-48,"ts":13100}
+{"t":"wifi","bssid":"02:00:00:00:00:27","ssid":"Hotspot Móvil","ch":8,"rssi":-77,"auth":"wpa2","ts":13110}
+{"t":"wifi","bssid":"02:00:00:00:00:28","ssid":"TestNet-A","ch":14,"rssi":-80,"auth":"wpa3","ts":13180}
+{"t":"fin","tipo":"wifi","n":40,"ms":2950}
+{"t":"ble","mac":"02:00:00:00:01:1d","name":"Tag-0123","rssi":-53,"ts":13500}
+{"t":"ble","mac":"02:00:00:00:01:1e","name":"","rssi":-58,"ts":13900}
+{"t":"fin","tipo":"ble","n":10,"ms":4200}
+{"t":"estado","escaneo":"ambos","canal":0,"uptime":15,"vbat_mv":null}

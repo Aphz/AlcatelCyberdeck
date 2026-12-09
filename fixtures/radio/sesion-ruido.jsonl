@@ -1,0 +1,14 @@
+ssid":"Wifi Vecino","ch":11,"rssi":-70,"auth":"wpa2","ts":1200}
+{"t":"hola","v":2,"fw":"deck-radio 0.2.0","chip":"esp32c6","caps":["wifi","ble"]}
+{"t":"wifi","bssid":"02:00:00:00:00:10","ssid":"Casa Bruma","ch":6,"rssi":-52,"auth":"wpa2","ts":1300}
+{"t":"wifi","bssid":"02:00:00:00:00:11","ssid":"Taller Norte","ch":1,"rssi":-66,"auth":"wpa2","ts":1370,"extra":1}
+{"t":"wifi","bssid":"02:00:00:00:00:12","ssid":"Cafetería Ñandú","ch":0,"rssi":-71,"auth":"wpa2","ts":1440}
+rst:0x1 (POWERON),boot:0x1c (SPI_FAST_FLASH_BOOT)
+{"t":"ble","mac":"02:00:00:00:01:20","name":"","rssi":-81,"ts":2100}
+{"t":"bateria","mv":3900}
+{"t":"fin","tipo":"wifi","n":3,"ms":2950}
+{"t":"ble","mac":"02:00:00:00:01:21","n
+{"t":"wifi","bssid":"02:00:00:00:00:20","ssid":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","ch":6,"rssi":-60,"auth":"wpa2","ts":9000}
+{"t":"estado","escaneo":"ambos","canal":0,"uptime":5,"vbat_mv":null}
+{"t":"ble","mac":"02:00:00:00:01:22","name":"Tag-0042","rssi":-64,"ts":9400}
+{"t":"fin","tipo":"ble","n":2,"ms":4200}
