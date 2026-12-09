@@ -17,6 +17,7 @@ Restart=always
 RuntimeDirectory=deck-sesion
 # R4: proteger la sesión ante falta de memoria (lo heredan sway y sus apps)
 OOMScoreAdjust=-500
+# Las tres siguientes copian los ajustes mínimos que usa la unidad propia de greetd
 IgnoreSIGPIPE=no
 SendSIGHUP=yes
 KeyringMode=shared
