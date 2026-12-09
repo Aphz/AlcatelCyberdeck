@@ -81,7 +81,9 @@ Razón de contraste WCAG 2.x (luminancia relativa), calculada con `python3 -I` s
 | cobre sobre fondo | 6,9 | borde de la ventana con foco, lomo de la fila elegida |
 | achiote sobre fondo-2 | 8,9 | marco del casillero `?` |
 
-ANSI 0–15 sobre `fondo`: 0: 4,6 · 1: 6,6 · 2: 9,3 · 3: 9,7 · 4: 7,8 · 5: 8,3 · 6: 9,1 · 7: 7,7 · 8: 6,1 · 9: 9,3 · 10: 12,1 · 11: 12,6 · 12: 10,9 · 13: 11,6 · 14: 12,0 · 15: 14,6
+ANSI 1–15 como texto sobre `fondo`: 1: 6,6 · 2: 9,3 · 3: 9,7 · 4: 7,8 · 5: 8,3 · 6: 9,1 · 7: 7,7 · 8: 6,1 · 9: 9,3 · 10: 12,1 · 11: 12,6 · 12: 10,9 · 13: 11,6 · 14: 12,0 · 15: 14,6
+
+ANSI 0 como texto sobre ANSI 1–7 de fondo (barra de tmux, htop): 1: 5,3 · 2: 7,4 · 3: 7,7 · 4: 6,2 · 5: 6,6 · 6: 7,2 · 7: 6,1
 
 **Sol** — texto (filas) sobre fondo (columnas):
 
@@ -109,10 +111,12 @@ ANSI 0–15 sobre `fondo`: 0: 4,6 · 1: 6,6 · 2: 9,3 · 3: 9,7 · 4: 7,8 · 5: 
 | cobre sobre fondo | 6,6 | borde de la ventana con foco, lomo de la fila elegida |
 | achiote sobre fondo-2 | 5,5 | marco del casillero `?` |
 
-ANSI 0–15 sobre `fondo`: 0: 15,8 · 1: 6,4 · 2: 5,4 · 3: 6,3 · 4: 7,2 · 5: 6,5 · 6: 6,4 · 7: 8,5 · 8: 6,6 · 9: 4,8 · 10: 4,7 · 11: 5,1 · 12: 5,5 · 13: 5,0 · 14: 4,8 · 15: 12,8
+ANSI 1–15 como texto sobre `fondo`: 1: 6,4 · 2: 5,4 · 3: 6,3 · 4: 7,2 · 5: 6,5 · 6: 6,4 · 7: 8,5 · 8: 6,6 · 9: 4,8 · 10: 4,7 · 11: 5,1 · 12: 5,5 · 13: 5,0 · 14: 4,8 · 15: 12,8
+
+ANSI 0 como texto sobre ANSI 1–7 de fondo (barra de tmux, htop): 1: 6,4 · 2: 5,4 · 3: 6,3 · 4: 7,2 · 5: 6,5 · 6: 6,4 · 7: 8,5
 
 
-Los 16 colores ANSI están pensados como **texto** sobre `fondo`. Cuando un programa los usa como fondo (`\e[4Xm`), el contraste no se garantiza.
+El ANSI 0 («negro») es el tono de fondo de cada tema, no un color de texto: así el texto negro sobre un color (la barra de tmux, que por defecto es negra sobre verde, o las barras de htop) se lee en los dos temas. Por eso `\e[30m` sobre el fondo por defecto no se ve, como pasa en casi todos los temas. Los colores 1 a 15 están pensados como texto sobre `fondo`. Usados como fondo con otro texto encima (`\e[4Xm`), el contraste no se garantiza.
 
 ## 3. Tipografía
 
@@ -167,7 +171,7 @@ Cómo se relacionan px y pt:
 
 ### 5.1 Barra de estado
 
-Va **arriba**, con 30 px de alto y fondo `fondo-2`. Arriba porque el borde de abajo queda junto a la bisagra de la concha, y el labio del teclado lo tapa en parte.
+Va **arriba**, con 30 px de alto y fondo `fondo-2`. Arriba porque el borde de abajo queda junto a la bisagra de la concha, y lo más probable es que el labio del teclado lo tape en parte. Se confirma al montar la tablet en la carcasa.
 
 | Zona | Qué muestra | Cómo se ve |
 |---|---|---|
@@ -272,7 +276,7 @@ Noche es el tema predeterminado. Para pasar a sol, se cambian los bloques de col
 ### sway y swaybar
 
 ```
-# ~/.config/sway/config.d/colores.conf — tema noche
+# pmos/deck-ui/sway/config.d/colores.conf — tema noche
 default_border pixel 3
 default_floating_border pixel 3
 gaps inner 4
@@ -310,7 +314,7 @@ bar {
 ```
 
 ```
-# ~/.config/sway/config.d/colores.conf — tema sol
+# pmos/deck-ui/sway/config.d/colores.conf — tema sol
 default_border pixel 3
 default_floating_border pixel 3
 gaps inner 4
@@ -350,7 +354,7 @@ bar {
 ### foot
 
 ```ini
-# foot.ini — tema noche
+# pmos/deck-ui/foot.ini — tema noche
 [main]
 font=Fira Mono:size=12
 dpi-aware=no
@@ -359,7 +363,7 @@ pad=8x8
 [colors]
 foreground=EDE4D3
 background=17130F
-regular0=8A7D6B
+regular0=2F271F
 regular1=F2737F
 regular2=9CC46E
 regular3=E6B547
@@ -380,11 +384,11 @@ selection-background=DB8C52
 ```
 
 ```ini
-# foot.ini — tema sol
+# pmos/deck-ui/foot.ini — tema sol
 [colors]
 foreground=18130E
 background=F4EDDE
-regular0=18130E
+regular0=F4EDDE
 regular1=A1213A
 regular2=3D6B1E
 regular3=6E5200
@@ -409,7 +413,7 @@ selection-background=84400F
 fuzzel pide los colores como `RRGGBBAA`, sin `#`.
 
 ```ini
-# fuzzel.ini — tema noche
+# pmos/deck-ui/fuzzel.ini — tema noche
 [main]
 font=Fira Mono:size=12
 dpi-aware=no
@@ -440,7 +444,7 @@ border=DB8C52ff
 ```
 
 ```ini
-# fuzzel.ini — tema sol
+# pmos/deck-ui/fuzzel.ini — tema sol
 [colors]
 background=E8DFCCff
 text=18130Eff
@@ -456,7 +460,7 @@ border=84400Fff
 ### mako
 
 ```ini
-# ~/.config/mako/config — tema noche
+# pmos/deck-ui/mako/config — tema noche
 font=Fira Mono 12
 border-size=2
 border-radius=0
@@ -482,7 +486,7 @@ default-timeout=0
 ```
 
 ```ini
-# ~/.config/mako/config — tema sol
+# pmos/deck-ui/mako/config — tema sol
 format=<span foreground="#4D4134">%a</span>\n<b>%s</b>\n%b
 background-color=#E8DFCC
 text-color=#18130E

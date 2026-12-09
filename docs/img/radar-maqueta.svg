@@ -135,12 +135,12 @@
 <rect x="7" y="290" width="3" height="28" fill="#DB8C52"/>
 <rect x="19" y="301" width="48" height="6" fill="#221C16"/>
 <rect x="19" y="301" width="29" height="6" fill="#DB8C52"/>
-<line x1="25.857142857142858" y1="309" x2="25.857142857142858" y2="311" stroke="#7A6856" stroke-width="1"/>
-<line x1="32.714285714285715" y1="309" x2="32.714285714285715" y2="311" stroke="#7A6856" stroke-width="1"/>
-<line x1="39.57142857142857" y1="309" x2="39.57142857142857" y2="311" stroke="#7A6856" stroke-width="1"/>
-<line x1="46.42857142857143" y1="309" x2="46.42857142857143" y2="311" stroke="#7A6856" stroke-width="1"/>
-<line x1="53.285714285714285" y1="309" x2="53.285714285714285" y2="311" stroke="#7A6856" stroke-width="1"/>
-<line x1="60.142857142857146" y1="309" x2="60.142857142857146" y2="311" stroke="#7A6856" stroke-width="1"/>
+<line x1="25.857142857142858" y1="309" x2="25.857142857142858" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="32.714285714285715" y1="309" x2="32.714285714285715" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="39.57142857142857" y1="309" x2="39.57142857142857" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="46.42857142857143" y1="309" x2="46.42857142857143" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="53.285714285714285" y1="309" x2="53.285714285714285" y2="311" stroke="#B4A68F" stroke-width="1"/>
+<line x1="60.142857142857146" y1="309" x2="60.142857142857146" y2="311" stroke="#B4A68F" stroke-width="1"/>
 <text x="109" y="310" fill="#EDE4D3" text-anchor="end" font-size="16">-57</text>
 <text x="124" y="310" fill="#EDE4D3" font-size="16">invitados</text>
 <text x="334" y="310" fill="#B4A68F" font-size="16">02:5e:10:a3:44:02</text>
@@ -378,7 +378,7 @@
 <line x1="816.1428571428571" y1="173" x2="816.1428571428571" y2="175" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="174" fill="#EDE4D3" text-anchor="end" font-size="16">-52</text>
 <text x="881" y="174" fill="#B4A68F" font-size="16">(sin nombre)</text>
-<text x="1035" y="174" fill="#B4A68F" font-size="16">c0:ff:ee:00:11:22</text>
+<text x="1035" y="174" fill="#B4A68F" font-size="16">c2:ff:ee:00:11:22</text>
 <text x="1261" y="174" fill="#B4A68F" text-anchor="end" font-size="16">1 s</text>
 <rect x="775" y="193" width="48" height="6" fill="#2F271F"/>
 <rect x="775" y="193" width="29" height="6" fill="#DB8C52"/>
@@ -546,7 +546,7 @@
 <line x1="816.1428571428571" y1="565" x2="816.1428571428571" y2="567" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="566" fill="#EDE4D3" text-anchor="end" font-size="16">-83</text>
 <text x="881" y="566" fill="#B4A68F" font-size="16">(sin nombre)</text>
-<text x="1035" y="566" fill="#B4A68F" font-size="16">c8:7b:30:e5:16:a9</text>
+<text x="1035" y="566" fill="#B4A68F" font-size="16">ca:7b:30:e5:16:a9</text>
 <text x="1261" y="566" fill="#B4A68F" text-anchor="end" font-size="16">6 s</text>
 <rect x="775" y="585" width="48" height="6" fill="#2F271F"/>
 <rect x="775" y="585" width="10" height="6" fill="#DB8C52"/>
@@ -558,7 +558,7 @@
 <line x1="816.1428571428571" y1="593" x2="816.1428571428571" y2="595" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="594" fill="#EDE4D3" text-anchor="end" font-size="16">-85</text>
 <text x="881" y="594" fill="#EDE4D3" font-size="16">bici-luz</text>
-<text x="1035" y="594" fill="#B4A68F" font-size="16">e4:05:6a:d1:c9:72</text>
+<text x="1035" y="594" fill="#B4A68F" font-size="16">e6:05:6a:d1:c9:72</text>
 <text x="1261" y="594" fill="#B4A68F" text-anchor="end" font-size="16">2 s</text>
 <rect x="775" y="613" width="48" height="6" fill="#2F271F"/>
 <rect x="775" y="613" width="10" height="6" fill="#DB8C52"/>
@@ -570,7 +570,7 @@
 <line x1="816.1428571428571" y1="621" x2="816.1428571428571" y2="623" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="622" fill="#EDE4D3" text-anchor="end" font-size="16">-86</text>
 <text x="881" y="622" fill="#B4A68F" font-size="16">(sin nombre)</text>
-<text x="1035" y="622" fill="#B4A68F" font-size="16">d0:9c:f3:28:4b:e7</text>
+<text x="1035" y="622" fill="#B4A68F" font-size="16">d2:9c:f3:28:4b:e7</text>
 <text x="1261" y="622" fill="#B4A68F" text-anchor="end" font-size="16">8 s</text>
 <rect x="775" y="641" width="48" height="6" fill="#2F271F"/>
 <rect x="775" y="641" width="8" height="6" fill="#DB8C52"/>
@@ -582,7 +582,7 @@
 <line x1="816.1428571428571" y1="649" x2="816.1428571428571" y2="651" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="650" fill="#EDE4D3" text-anchor="end" font-size="16">-88</text>
 <text x="881" y="650" fill="#EDE4D3" font-size="16">termo-04</text>
-<text x="1035" y="650" fill="#B4A68F" font-size="16">ec:51:07:96:2a:3f</text>
+<text x="1035" y="650" fill="#B4A68F" font-size="16">ee:51:07:96:2a:3f</text>
 <text x="1261" y="650" fill="#B4A68F" text-anchor="end" font-size="16">4 s</text>
 <rect x="775" y="669" width="48" height="6" fill="#2F271F"/>
 <rect x="775" y="669" width="7" height="6" fill="#DB8C52"/>
@@ -594,7 +594,7 @@
 <line x1="816.1428571428571" y1="677" x2="816.1428571428571" y2="679" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="678" fill="#EDE4D3" text-anchor="end" font-size="16">-90</text>
 <text x="881" y="678" fill="#B4A68F" font-size="16">(sin nombre)</text>
-<text x="1035" y="678" fill="#B4A68F" font-size="16">f8:e3:6d:41:b0:18</text>
+<text x="1035" y="678" fill="#B4A68F" font-size="16">fa:e3:6d:41:b0:18</text>
 <text x="1261" y="678" fill="#B4A68F" text-anchor="end" font-size="16">9 s</text>
 <rect x="775" y="697" width="48" height="6" fill="#2F271F"/>
 <rect x="775" y="697" width="5" height="6" fill="#DB8C52"/>
@@ -606,7 +606,7 @@
 <line x1="816.1428571428571" y1="705" x2="816.1428571428571" y2="707" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="706" fill="#EDE4D3" text-anchor="end" font-size="16">-92</text>
 <text x="881" y="706" fill="#EDE4D3" font-size="16">mouse</text>
-<text x="1035" y="706" fill="#B4A68F" font-size="16">cc:2a:95:7f:e8:04</text>
+<text x="1035" y="706" fill="#B4A68F" font-size="16">ce:2a:95:7f:e8:04</text>
 <text x="1261" y="706" fill="#B4A68F" text-anchor="end" font-size="16">3 s</text>
 <rect x="775" y="725" width="48" height="6" fill="#2F271F"/>
 <rect x="775" y="725" width="3" height="6" fill="#DB8C52"/>
@@ -618,7 +618,7 @@
 <line x1="816.1428571428571" y1="733" x2="816.1428571428571" y2="735" stroke="#7A6856" stroke-width="1"/>
 <text x="865" y="734" fill="#EDE4D3" text-anchor="end" font-size="16">-95</text>
 <text x="881" y="734" fill="#B4A68F" font-size="16">(sin nombre)</text>
-<text x="1035" y="734" fill="#B4A68F" font-size="16">dc:46:b1:0a:73:cd</text>
+<text x="1035" y="734" fill="#B4A68F" font-size="16">de:46:b1:0a:73:cd</text>
 <text x="1261" y="734" fill="#B4A68F" text-anchor="end" font-size="16">12 s</text>
 <rect x="7" y="757" width="1266" height="36" fill="#221C16"/>
 <line x1="7" y1="757.5" x2="1273" y2="757.5" stroke="#7A6856" stroke-width="1"/>
