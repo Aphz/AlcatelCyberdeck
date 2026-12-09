@@ -65,7 +65,10 @@ wifi() {
 	for f in "$SYS"/class/net/*/wireless; do
 		[ -d "$f" ] || continue
 		f=${f%/wireless}
-		echo "${f##*/}"
+		n=${f##*/}
+		# Más de 5 caracteres no cabe en el ancho de "wlan0": 4 y «…» (wlx0…)
+		[ ${#n} -gt 5 ] && n="${n%"${n#????}"}…"
+		echo "$n"
 		return
 	done
 	echo no

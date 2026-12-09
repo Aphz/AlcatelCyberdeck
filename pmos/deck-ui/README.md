@@ -54,7 +54,7 @@ Todo esto está **sin probar**. Se comprueba en la fase 3 con `kill -9` de sway 
 - que greetd acepta la clave `runfile`;
 - que con 3 arranques en 60 s la unidad queda en `failed` y se lanza el respaldo.
 
-Como el arranque inicial también cuenta, el deck pasa a tty2 a la **tercera** caída seguida, no a la cuarta.
+`StartLimitBurst=3` cuenta los arranques de la unidad dentro de 60 s, y el arranque inicial también es uno. Por eso, si las caídas pasan dentro de los primeros 60 s desde que se encendió, el deck llega a tty2 a la **tercera** caída. Si pasan más tarde, llega a la **cuarta**.
 
 La unidad se habilita con el preset (`systemctl preset deck-sesion.service`, o `preset-all` al armar el rootfs).
 
